@@ -1,0 +1,38 @@
+---
+import AppShell from '../components/AppShell.astro';
+import '../styles/global.css';
+
+const { title = 'INVORA', page = 'dashboard', description = 'Inventory operations and stock visibility.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#101027" />
+		<meta name="description" content={description} />
+		<meta name="color-scheme" content="light dark" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title} · INVORA</title>
+		<script is:inline>
+			try {
+				const saved = localStorage.getItem('inventory-pro-theme-v1');
+				const legacy = localStorage.getItem('dark-mode');
+				const preference = ['light', 'dark', 'system'].includes(saved) ? saved : legacy === null ? 'system' : legacy === 'false' ? 'light' : 'dark';
+				const resolved = preference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
+				document.documentElement.dataset.theme = resolved;
+				document.documentElement.dataset.themePreference = preference;
+			} catch {
+				document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				document.documentElement.dataset.themePreference = 'system';
+			}
+		</script>
+	</head>
+	<body>
+		<AppShell active={page} page={page}>
+			<slot />
+		</AppShell>
+	</body>
+</html>

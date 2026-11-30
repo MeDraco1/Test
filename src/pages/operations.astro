@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout title="Stock operations" page="operations" description="Receive, issue, adjust, and transfer stock with an audit trail.">
+	<div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+		<div><p class="mb-2 text-[10px] font-semibold uppercase tracking-[.16em] text-brand">Operations</p><h1 class="text-[26px] font-semibold tracking-[-.045em] text-ink sm:text-[30px]">Stock operations</h1><p class="mt-1.5 max-w-2xl text-[13px] text-muted">Every stock change is validated and recorded with its before-and-after quantity.</p></div>
+		<a href="/orders/" class="inline-flex h-10 items-center gap-2 self-start rounded-lg border border-line bg-panel px-3 text-xs font-semibold text-ink transition-colors hover:bg-panel-muted sm:self-auto"><Icon name="orders" size={15} />Orders & receiving</a>
+	</div>
+
+	<div class="grid gap-4 xl:grid-cols-[minmax(310px,.8fr)_minmax(0,1.6fr)]">
+		<section class="h-fit rounded-xl border border-line bg-panel p-4 shadow-card sm:p-5" aria-labelledby="movementFormTitle">
+			<div class="mb-5"><h2 id="movementFormTitle" class="text-sm font-semibold text-ink">Record a movement</h2><p class="mt-1 text-[11px] text-muted">Use adjustments for a count correction. Use transfers to move stock between locations.</p></div>
+			<form id="movementForm" class="space-y-4">
+				<div><label for="movementProduct" class="mb-1.5 block text-[11px] font-medium text-muted">Product <span class="text-danger">*</span></label><select id="movementProduct" name="productId" required class="field-control text-xs"><option value="">Select a product</option></select></div>
+				<div><label for="movementType" class="mb-1.5 block text-[11px] font-medium text-muted">Movement type</label><select id="movementType" name="type" class="field-control text-xs"><option value="received">Receive stock</option><option value="issued">Issue stock</option><option value="adjustment">Adjust stock count</option><option value="transfer">Transfer between locations</option><option value="return">Customer return</option></select></div>
+				<div id="singleLocationFields" class="space-y-3">
+					<div><label for="movementLocation" class="mb-1.5 block text-[11px] font-medium text-muted">Location</label><input id="movementLocation" name="location" list="locationSuggestions" maxlength="100" autocomplete="off" value="Main warehouse" class="field-control text-xs" /><datalist id="locationSuggestions"></datalist></div>
+				</div>
+				<div id="transferLocationFields" class="hidden grid-cols-2 gap-3">
+					<div><label for="fromLocation" class="mb-1.5 block text-[11px] font-medium text-muted">From</label><select id="fromLocation" name="fromLocation" class="field-control text-xs"><option value="Main warehouse">Main warehouse</option></select></div>
+					<div><label for="toLocation" class="mb-1.5 block text-[11px] font-medium text-muted">To</label><input id="toLocation" name="toLocation" list="toLocationSuggestions" maxlength="100" autocomplete="off" class="field-control text-xs" placeholder="Destination location" /><datalist id="toLocationSuggestions"></datalist></div>
+				</div>
+				<div><label for="movementQuantity" class="mb-1.5 block text-[11px] font-medium text-muted">Quantity <span class="text-danger">*</span></label><input id="movementQuantity" name="quantity" type="number" inputmode="decimal" step="any" required class="field-control text-xs" placeholder="Enter quantity" /><p id="quantityHelp" class="mt-1 text-[10px] text-muted">Enter the number of units received.</p><p id="availableStock" class="mt-1 text-[10px] font-medium text-brand"></p></div>
+				<div><label for="movementNote" class="mb-1.5 block text-[11px] font-medium text-muted">Reference or note</label><textarea id="movementNote" name="note" maxlength="500" class="field-control text-xs" placeholder="Purchase reference, count note, or reason…"></textarea></div>
+				<p id="movementError" class="hidden rounded-lg border border-danger/25 bg-danger-soft px-3 py-2 text-xs text-danger" role="alert" tabindex="-1"></p>
+				<button id="saveMovementButton" type="submit" class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-strong"><Icon name="check" size={15} />Record movement</button>
+			</form>
+			<div class="mt-5 rounded-lg bg-panel-muted p-3"><div class="flex items-start gap-2.5"><Icon name="alert" size={15} class="mt-0.5 shrink-0 text-muted" /><p class="text-[10px] leading-4 text-muted">The app blocks issues that exceed available stock. Transfers update source and destination quantities without changing total stock.</p></div></div>
+		</section>
+
+		<section class="min-w-0 rounded-xl border border-line bg-panel shadow-card" aria-labelledby="movementHistoryTitle">
+			<div class="flex flex-col gap-3 border-b border-line p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+				<div><h2 id="movementHistoryTitle" class="text-sm font-semibold text-ink">Movement history</h2><p class="mt-1 text-[11px] text-muted">Immutable stock audit trail</p></div>
+				<div class="grid grid-cols-2 gap-2 sm:flex">
+					<label class="sr-only" for="movementFilter">Filter by movement type</label><select id="movementFilter" class="field-control !h-9 !min-h-9 text-[11px]"><option value="all">All movement types</option><option value="received">Received</option><option value="issued">Issued</option><option value="adjustment">Adjustments</option><option value="transfer">Transfers</option><option value="return">Returns</option><option value="sale">Sales</option></select>
+					<button id="exportMovements" type="button" class="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line bg-panel px-3 text-[11px] font-semibold text-ink hover:bg-panel-muted"><Icon name="download" size={14} />Export CSV</button>
+				</div>
+			</div>
+			<div class="overflow-x-auto">
+				<table class="w-full min-w-[760px] text-left text-xs"><thead class="bg-panel-muted text-[10px] font-semibold uppercase tracking-[.08em] text-muted"><tr><th class="px-4 py-3 font-semibold sm:px-5">Date</th><th class="px-3 py-3 font-semibold">Product</th><th class="px-3 py-3 font-semibold">Movement</th><th class="px-3 py-3 text-right font-semibold">Quantity</th><th class="px-3 py-3 text-right font-semibold">Stock after</th><th class="px-4 py-3 font-semibold">Location / note</th></tr></thead><tbody id="movementRows" class="divide-y divide-line"><tr><td colspan="6" class="px-5 py-12 text-center text-xs text-muted">Loading movement history…</td></tr></tbody></table>
+			</div>
+			<div class="flex items-center justify-between gap-3 border-t border-line px-4 py-3 sm:px-5"><p id="movementRange" class="text-[11px] text-muted">Loading movements…</p><div class="flex items-center gap-2"><button id="movementPrev" type="button" class="grid size-8 place-items-center rounded-md border border-line text-muted hover:bg-panel-muted disabled:opacity-40" aria-label="Previous movement page"><Icon name="chevron" size={14} class="rotate-180" /></button><span id="movementPage" class="min-w-14 text-center text-[11px] text-muted">Page 1</span><button id="movementNext" type="button" class="grid size-8 place-items-center rounded-md border border-line text-muted hover:bg-panel-muted disabled:opacity-40" aria-label="Next movement page"><Icon name="chevron" size={14} /></button></div></div>
+		</section>
+	</div>
+
+	<section class="mt-4 grid gap-3 sm:grid-cols-3" aria-label="Operations insights">
+		<article class="rounded-xl border border-line bg-panel p-4"><p class="text-[10px] font-medium text-muted">Movements this month</p><strong id="monthMovementCount" class="mt-2 block text-xl font-semibold text-ink">—</strong></article>
+		<article class="rounded-xl border border-line bg-panel p-4"><p class="text-[10px] font-medium text-muted">Most received product</p><strong id="mostReceivedProduct" class="mt-2 block truncate text-sm font-semibold text-ink">—</strong></article>
+		<article class="rounded-xl border border-line bg-panel p-4"><p class="text-[10px] font-medium text-muted">No outgoing movement in 30 days</p><strong id="slowMovingCount" class="mt-2 block text-xl font-semibold text-ink">—</strong></article>
+	</section>
+
+	<script>
+		import { initOperations } from '../scripts/operations.js';
+		void initOperations();
+	</script>
+</Layout>

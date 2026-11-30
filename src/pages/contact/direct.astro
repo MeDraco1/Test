@@ -1,0 +1,115 @@
+---
+import PublicLayout from '../../layouts/PublicLayout.astro';
+---
+<PublicLayout title="Direct Contact" description="Send INVORA a message about support, product information, partnerships or your business.">
+  <section class="bg-[#101027] px-5 py-14 text-white sm:px-8 sm:py-16">
+    <div class="mx-auto max-w-5xl">
+      <p class="text-xs font-semibold uppercase tracking-[.14em] text-[#b4a2ff]">Contact INVORA</p>
+      <h1 class="mt-4 text-4xl font-semibold tracking-[-.05em] sm:text-5xl">Let's Talk About Your Business.</h1>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-[#c0bdd4]">Have a question, need assistance or interested in INVORA? Send us a message and our team will get back to you.</p>
+    </div>
+  </section>
+  <section class="bg-canvas px-5 py-12 sm:px-8 sm:py-16">
+    <div class="mx-auto max-w-5xl rounded-2xl border border-line bg-panel p-6 shadow-[0_18px_60px_-40px_rgba(16,16,39,.35)] sm:p-9">
+      <div id="contactSuccess" class="mb-6 hidden rounded-xl border border-positive/30 bg-positive-soft p-4 text-sm text-positive" role="status" aria-live="polite"></div>
+      <div id="contactFeedback" class="mb-6 hidden rounded-xl border border-danger/30 bg-danger-soft p-4 text-sm text-danger" role="alert"></div>
+      <form id="contactForm" action="/api/contact/" method="post" class="grid gap-5 sm:grid-cols-2" aria-describedby="contactPrivacyNote">
+        <div>
+          <label for="fullName" class="mb-1.5 block text-sm font-medium text-ink">Full Name <span aria-hidden="true" class="text-brand">*</span></label>
+          <input id="fullName" name="fullName" type="text" required minlength="2" maxlength="120" autocomplete="name" class="field-control" />
+        </div>
+        <div>
+          <label for="companyName" class="mb-1.5 block text-sm font-medium text-ink">Business / Company Name <span class="font-normal text-subtle">(optional)</span></label>
+          <input id="companyName" name="companyName" type="text" maxlength="160" autocomplete="organization" class="field-control" />
+        </div>
+        <div>
+          <label for="email" class="mb-1.5 block text-sm font-medium text-ink">Email Address <span aria-hidden="true" class="text-brand">*</span></label>
+          <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" class="field-control" />
+        </div>
+        <div>
+          <label for="inquiryType" class="mb-1.5 block text-sm font-medium text-ink">Inquiry Type <span aria-hidden="true" class="text-brand">*</span></label>
+          <select id="inquiryType" name="inquiryType" required class="field-control">
+            <option value="">Choose an inquiry type</option>
+            <option>General Inquiry</option>
+            <option>Product Information</option>
+            <option>Technical Support</option>
+            <option>Business Partnership</option>
+            <option>Feature Request</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="subject" class="mb-1.5 block text-sm font-medium text-ink">Subject <span aria-hidden="true" class="text-brand">*</span></label>
+          <input id="subject" name="subject" type="text" required maxlength="180" class="field-control" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="message" class="mb-1.5 block text-sm font-medium text-ink">Message <span aria-hidden="true" class="text-brand">*</span></label>
+          <textarea id="message" name="message" required minlength="10" maxlength="10000" rows="6" class="field-control" placeholder="Tell us how we can help."></textarea>
+        </div>
+        <div class="sm:col-span-2">
+          <div class="flex items-start gap-3 text-sm leading-6 text-muted">
+            <input id="consent" name="consent" type="checkbox" required class="mt-1 size-4 shrink-0 accent-brand" />
+            <div>
+              <label for="consent">I agree that INVORA may store and use my submitted information to respond to this inquiry.</label>
+              <p class="mt-1">See our <a class="font-medium text-brand-strong underline underline-offset-2" href="/privacy/">Privacy Policy</a>.</p>
+            </div>
+          </div>
+        </div>
+        <div aria-hidden="true" class="absolute -left-[10000px] top-auto size-px overflow-hidden">
+          <label for="website">Leave this field blank</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <p id="contactPrivacyNote" class="sm:col-span-2 text-xs leading-5 text-subtle">Please do not include passwords, payment details or other sensitive information.</p>
+        <div class="sm:col-span-2">
+          <button id="contactSubmit" type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-strong disabled:cursor-wait disabled:opacity-60">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#contactForm');
+    const button = document.querySelector<HTMLButtonElement>('#contactSubmit');
+    const success = document.querySelector<HTMLDivElement>('#contactSuccess');
+    const feedback = document.querySelector<HTMLDivElement>('#contactFeedback');
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity() || !button || !success || !feedback) return;
+      success.classList.add('hidden');
+      feedback.classList.add('hidden');
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      const data = new FormData(form);
+      const payload = {
+        fullName: data.get('fullName'),
+        companyName: data.get('companyName'),
+        email: data.get('email'),
+        subject: data.get('subject'),
+        inquiryType: data.get('inquiryType'),
+        message: data.get('message'),
+        consent: data.get('consent') === 'on',
+        website: data.get('website'),
+      };
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'We could not send your message. Please try again.');
+        success.textContent = result.id
+          ? `Thanks for contacting INVORA. Your message was received. Reference ID: ${result.id}`
+          : 'Thanks for contacting INVORA. Your message was received.';
+        success.classList.remove('hidden');
+        form.reset();
+      } catch (error) {
+        feedback.textContent = error instanceof Error ? error.message : 'We could not send your message. Please try again.';
+        feedback.classList.remove('hidden');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Send Message';
+      }
+    });
+  </script>
+</PublicLayout>

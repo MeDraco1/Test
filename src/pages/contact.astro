@@ -1,0 +1,19 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+<PublicLayout title="Contact INVORA" description="Contact INVORA about the product, support, partnerships or feature requests.">
+  <section class="bg-brand-soft px-5 py-14 sm:px-8 sm:py-20">
+    <div class="mx-auto max-w-5xl"><p class="text-xs font-semibold uppercase tracking-[.14em] text-brand-strong">Contact</p><h1 class="mt-4 text-4xl font-semibold tracking-[-.05em] text-ink sm:text-5xl">Get in touch with INVORA.</h1><p class="mt-5 max-w-2xl text-base leading-7 text-muted">Choose a contact channel or send our team a message directly.</p></div>
+  </section>
+  <section class="bg-canvas px-5 py-14 sm:px-8 sm:py-20">
+    <div class="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
+      <a href="/support/" class="group rounded-2xl border border-line bg-panel p-7 transition hover:-translate-y-0.5 hover:shadow-popover">
+        <span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-strong"><Icon name="sparkles" size={20} /></span><h2 class="mt-5 text-lg font-semibold text-ink">Support Centre</h2><p class="mt-2 text-sm leading-6 text-muted">Browse the available support channels and get help with your workspace.</p><span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-strong">Visit support <Icon name="arrow" size={15} /></span>
+      </a>
+      <a href="/contact/direct/" class="group rounded-2xl border border-line bg-panel p-7 transition hover:-translate-y-0.5 hover:shadow-popover">
+        <span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-strong"><Icon name="users" size={20} /></span><h2 class="mt-5 text-lg font-semibold text-ink">Direct Contact</h2><p class="mt-2 text-sm leading-6 text-muted">For prospective customers, existing users and business inquiries.</p><span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-strong">Write a message <Icon name="arrow" size={15} /></span>
+      </a>
+    </div>
+  </section>
+</PublicLayout>

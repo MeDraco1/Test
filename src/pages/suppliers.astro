@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout title="Suppliers" page="suppliers" description="Manage supplier contacts and review purchase history.">
+	<div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+		<div><p class="mb-2 text-[10px] font-semibold uppercase tracking-[.16em] text-brand">Directory</p><h1 class="text-[26px] font-semibold tracking-[-.045em] text-ink sm:text-[30px]">Suppliers</h1><p class="mt-1.5 text-[13px] text-muted">Supplier contacts, associated products, and purchase history.</p></div>
+		<button id="addSupplierButton" type="button" class="inline-flex h-10 items-center gap-2 self-start rounded-lg bg-brand px-3 text-xs font-semibold text-white hover:bg-brand-strong sm:self-auto"><Icon name="plus" size={15} />Add supplier</button>
+	</div>
+
+	<section class="mb-4 grid gap-3 sm:grid-cols-3" aria-label="Supplier summary">
+		<article class="rounded-xl border border-line bg-panel px-4 py-3.5 shadow-card"><p class="text-[10px] font-medium text-muted">Suppliers</p><strong id="supplierCount" class="mt-1 block text-xl font-semibold text-ink">—</strong></article>
+		<article class="rounded-xl border border-line bg-panel px-4 py-3.5 shadow-card"><p class="text-[10px] font-medium text-muted">Purchase orders</p><strong id="supplierOrderCount" class="mt-1 block text-xl font-semibold text-ink">—</strong></article>
+		<article class="rounded-xl border border-line bg-panel px-4 py-3.5 shadow-card"><p class="text-[10px] font-medium text-muted">Recorded purchase spend</p><strong id="supplierSpend" class="mt-1 block text-xl font-semibold text-ink">—</strong></article>
+	</section>
+
+	<section class="rounded-xl border border-line bg-panel shadow-card" aria-label="Supplier list">
+		<div class="flex flex-col gap-3 border-b border-line p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"><div><h2 class="text-sm font-semibold text-ink">Supplier directory</h2><p class="mt-1 text-[11px] text-muted">Purchase activity is based on purchase orders saved in this workspace.</p></div><div class="relative w-full sm:max-w-[300px]"><label for="supplierSearch" class="sr-only">Search suppliers</label><Icon name="search" size={15} class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-subtle" /><input id="supplierSearch" type="search" autocomplete="off" class="field-control !h-9 !min-h-9 pl-9 text-xs" placeholder="Search suppliers…" /></div></div>
+		<div class="overflow-x-auto"><table class="w-full min-w-[860px] text-left text-xs"><thead class="bg-panel-muted text-[10px] font-semibold uppercase tracking-[.08em] text-muted"><tr><th class="px-4 py-3 font-semibold sm:px-5">Supplier</th><th class="px-3 py-3 font-semibold">Contact</th><th class="px-3 py-3 text-right font-semibold">Products</th><th class="px-3 py-3 text-right font-semibold">Purchase orders</th><th class="px-3 py-3 text-right font-semibold">Received spend</th><th class="px-3 py-3 font-semibold">Last receipt</th><th class="px-4 py-3 text-right font-semibold">Actions</th></tr></thead><tbody id="supplierRows" class="divide-y divide-line"><tr><td colspan="7" class="px-5 py-12 text-center text-xs text-muted">Loading suppliers…</td></tr></tbody></table></div>
+	</section>
+
+	<dialog id="supplierDialog" class="w-[min(600px,calc(100vw-1.5rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-line bg-panel p-0 text-ink shadow-popover">
+		<form id="supplierForm" class="p-5 sm:p-7">
+			<div class="mb-5 flex items-start justify-between gap-4 border-b border-line pb-4"><div><p class="text-[10px] font-semibold uppercase tracking-[.15em] text-brand">Supplier profile</p><h2 id="supplierDialogTitle" class="mt-1 text-xl font-semibold tracking-[-.03em]">Add supplier</h2><p class="mt-1 text-xs text-muted">Contact details are stored with this inventory workspace.</p></div><button id="closeSupplierDialog" type="button" class="grid size-9 place-items-center rounded-lg text-muted hover:bg-panel-muted" aria-label="Close supplier form"><Icon name="close" size={17} /></button></div>
+			<p id="supplierError" class="mb-4 hidden rounded-lg border border-danger/25 bg-danger-soft px-3 py-2 text-xs text-danger" role="alert" tabindex="-1"></p>
+			<div class="space-y-4"><div><label for="supplierId" class="mb-1.5 block text-[11px] font-medium text-muted">Supplier ID</label><input id="supplierId" name="id" required maxlength="80" autocomplete="off" class="field-control text-xs" /></div><div><label for="supplierName" class="mb-1.5 block text-[11px] font-medium text-muted">Company or supplier name</label><input id="supplierName" name="name" required maxlength="200" autocomplete="organization" class="field-control text-xs" placeholder="Supplier name" /></div><div class="grid gap-4 sm:grid-cols-2"><div><label for="supplierEmail" class="mb-1.5 block text-[11px] font-medium text-muted">Email</label><input id="supplierEmail" name="email" type="email" maxlength="200" autocomplete="email" spellcheck="false" class="field-control text-xs" placeholder="name@example.com" /></div><div><label for="supplierPhone" class="mb-1.5 block text-[11px] font-medium text-muted">Phone</label><input id="supplierPhone" name="phone" type="tel" maxlength="60" autocomplete="tel" class="field-control text-xs" placeholder="+1 555 0100" /></div></div><div><label for="supplierAddress" class="mb-1.5 block text-[11px] font-medium text-muted">Address</label><textarea id="supplierAddress" name="address" maxlength="500" autocomplete="street-address" class="field-control text-xs" placeholder="Street, city, region…"></textarea></div></div>
+			<div class="mt-6 flex flex-col-reverse justify-end gap-2 border-t border-line pt-4 sm:flex-row"><button id="cancelSupplierForm" type="button" class="h-10 rounded-lg border border-line bg-panel px-4 text-xs font-semibold text-ink hover:bg-panel-muted">Cancel</button><button id="saveSupplierButton" type="submit" class="h-10 rounded-lg bg-brand px-5 text-xs font-semibold text-white hover:bg-brand-strong">Save supplier</button></div>
+		</form>
+	</dialog>
+
+	<script>
+		import { initSuppliers } from '../scripts/suppliers.js';
+		void initSuppliers();
+	</script>
+</Layout>

@@ -1,0 +1,248 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="Contact inbox" page="admin" description="Private INVORA contact-submission management.">
+  <section class="space-y-6">
+    <header class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div><p class="text-xs font-semibold uppercase tracking-[.14em] text-brand-strong">Administration</p><h1 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Contact inbox</h1><p class="mt-2 text-sm text-muted">Review and manage messages sent through the INVORA contact form.</p></div>
+      <button id="exportCsv" type="button" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-line bg-panel px-4 text-sm font-semibold text-ink hover:bg-panel-muted">Export CSV</button>
+    </header>
+    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Submission overview">
+      <article class="rounded-xl border border-line bg-panel p-4"><p class="text-xs font-medium text-muted">Total Submissions</p><p id="countTotal" class="mt-2 text-2xl font-semibold text-ink">—</p></article>
+      <article class="rounded-xl border border-line bg-panel p-4"><p class="text-xs font-medium text-muted">New Inquiries</p><p id="countNew" class="mt-2 text-2xl font-semibold text-brand-strong">—</p></article>
+      <article class="rounded-xl border border-line bg-panel p-4"><p class="text-xs font-medium text-muted">In Progress</p><p id="countProgress" class="mt-2 text-2xl font-semibold text-ink">—</p></article>
+      <article class="rounded-xl border border-line bg-panel p-4"><p class="text-xs font-medium text-muted">Resolved</p><p id="countResolved" class="mt-2 text-2xl font-semibold text-positive">—</p></article>
+    </div>
+    <section class="overflow-hidden rounded-2xl border border-line bg-panel">
+      <form id="filters" class="grid gap-3 border-b border-line p-4 md:grid-cols-[minmax(220px,1fr)_200px_220px_auto] md:items-end">
+        <div><label for="search" class="mb-1.5 block text-xs font-medium text-muted">Search submissions</label><input id="search" type="search" maxlength="120" placeholder="Name, company, email or subject" class="field-control" /></div>
+        <div><label for="statusFilter" class="mb-1.5 block text-xs font-medium text-muted">Status</label><select id="statusFilter" class="field-control"><option value="">All statuses</option><option>New</option><option>In Progress</option><option>Awaiting Response</option><option>Resolved</option></select></div>
+        <div><label for="typeFilter" class="mb-1.5 block text-xs font-medium text-muted">Inquiry type</label><select id="typeFilter" class="field-control"><option value="">All inquiry types</option><option>General Inquiry</option><option>Product Information</option><option>Technical Support</option><option>Business Partnership</option><option>Feature Request</option><option>Other</option></select></div>
+        <button type="submit" class="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong">Search</button>
+      </form>
+      <p id="inboxFeedback" class="hidden border-b border-line px-4 py-3 text-sm text-muted" role="status" aria-live="polite"></p>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[1060px] border-collapse text-left text-sm">
+          <thead class="bg-panel-muted text-xs font-semibold uppercase tracking-wide text-muted"><tr>
+            <th scope="col" class="px-4 py-3">Submission ID</th><th scope="col" class="px-4 py-3">Full Name</th><th scope="col" class="px-4 py-3">Company</th><th scope="col" class="px-4 py-3">Email Address</th><th scope="col" class="px-4 py-3">Inquiry Type</th><th scope="col" class="px-4 py-3">Subject</th><th scope="col" class="px-4 py-3">Submission Date</th><th scope="col" class="px-4 py-3">Status</th><th scope="col" class="px-4 py-3">Actions</th>
+          </tr></thead>
+          <tbody id="submissionRows" class="divide-y divide-line"><tr><td colspan="9" class="px-4 py-10 text-center text-muted">Loading submissions…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="flex flex-col gap-3 border-t border-line px-4 py-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p id="paginationLabel">Loading…</p>
+        <div class="flex gap-2"><button id="previousPage" type="button" class="min-h-9 rounded-lg border border-line px-3 disabled:cursor-not-allowed disabled:opacity-50" disabled>Previous</button><button id="nextPage" type="button" class="min-h-9 rounded-lg border border-line px-3 disabled:cursor-not-allowed disabled:opacity-50" disabled>Next</button></div>
+      </div>
+    </section>
+  </section>
+
+  <dialog id="submissionDialog" class="w-[min(720px,calc(100vw-2rem))] max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-panel p-0 text-ink shadow-popover backdrop:bg-black/60">
+    <form id="detailForm" class="p-5 sm:p-7">
+      <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[.14em] text-brand-strong">Contact submission</p><h2 id="detailTitle" class="mt-2 text-xl font-semibold">Message details</h2><p id="detailDate" class="mt-1 text-xs text-muted"></p></div><button id="closeDialog" type="button" class="grid size-9 place-items-center rounded-lg border border-line text-muted hover:bg-panel-muted" aria-label="Close submission details">×</button></div>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div><p class="text-xs font-medium text-muted">Full Name</p><p id="detailName" class="mt-1 break-words text-sm"></p></div>
+        <div><p class="text-xs font-medium text-muted">Company</p><p id="detailCompany" class="mt-1 break-words text-sm"></p></div>
+        <div><p class="text-xs font-medium text-muted">Email Address</p><p id="detailEmail" class="mt-1 break-words text-sm"></p></div>
+        <div><p class="text-xs font-medium text-muted">Inquiry Type</p><p id="detailType" class="mt-1 break-words text-sm"></p></div>
+        <div class="sm:col-span-2"><p class="text-xs font-medium text-muted">Subject</p><p id="detailSubject" class="mt-1 break-words text-sm font-medium"></p></div>
+        <div class="sm:col-span-2"><p class="text-xs font-medium text-muted">Message</p><p id="detailMessage" class="mt-1 whitespace-pre-wrap break-words rounded-lg border border-line bg-panel-muted p-3 text-sm leading-6"></p></div>
+        <div><label for="detailStatus" class="mb-1.5 block text-xs font-medium text-muted">Status</label><select id="detailStatus" class="field-control"><option>New</option><option>In Progress</option><option>Awaiting Response</option><option>Resolved</option></select></div>
+        <div class="sm:col-span-2"><label for="adminNotes" class="mb-1.5 block text-xs font-medium text-muted">Internal administrative notes</label><textarea id="adminNotes" rows="4" maxlength="10000" class="field-control" placeholder="Notes are visible only to authorized administrators."></textarea></div>
+      </div>
+      <p id="detailFeedback" class="mt-4 hidden text-sm text-danger" role="alert"></p>
+      <div class="mt-6 flex flex-col-reverse justify-between gap-3 border-t border-line pt-5 sm:flex-row">
+        <button id="deleteSubmission" type="button" class="min-h-10 rounded-lg border border-danger/40 px-4 text-sm font-semibold text-danger hover:bg-danger-soft">Delete submission</button>
+        <div class="flex justify-end gap-2"><button id="cancelDialog" type="button" class="min-h-10 rounded-lg border border-line px-4 text-sm font-semibold text-ink hover:bg-panel-muted">Close</button><button id="saveSubmission" type="submit" class="min-h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong">Save changes</button></div>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    type Submission = {
+      id: string; full_name: string; company_name: string; email: string; subject: string;
+      inquiry_type: string; message: string; status: string; admin_notes: string;
+      created_at: string; updated_at: string;
+    };
+    const endpoint = '/api/admin/contact/';
+    const tbody = document.querySelector<HTMLTableSectionElement>('#submissionRows')!;
+    const feedback = document.querySelector<HTMLParagraphElement>('#inboxFeedback')!;
+    const filters = document.querySelector<HTMLFormElement>('#filters')!;
+    const search = document.querySelector<HTMLInputElement>('#search')!;
+    const statusFilter = document.querySelector<HTMLSelectElement>('#statusFilter')!;
+    const typeFilter = document.querySelector<HTMLSelectElement>('#typeFilter')!;
+    const previous = document.querySelector<HTMLButtonElement>('#previousPage')!;
+    const next = document.querySelector<HTMLButtonElement>('#nextPage')!;
+    const dialog = document.querySelector<HTMLDialogElement>('#submissionDialog')!;
+    const detailForm = document.querySelector<HTMLFormElement>('#detailForm')!;
+    let offset = 0;
+    const limit = 25;
+    let filteredTotal = 0;
+    let current: Submission | null = null;
+    let loading = false;
+
+    const byId = (id: string) => document.getElementById(id)!;
+    function announce(message: string, visible = true) {
+      feedback.textContent = message;
+      feedback.classList.toggle('hidden', !visible);
+    }
+    function addCell(row: HTMLTableRowElement, value: string, className = '') {
+      const cell = document.createElement('td');
+      cell.className = 'px-4 py-3 align-top text-ink ' + className;
+      cell.textContent = value || '—';
+      row.append(cell);
+      return cell;
+    }
+    function showEmpty(message: string) {
+      tbody.replaceChildren();
+      const row = document.createElement('tr');
+      const cell = document.createElement('td');
+      cell.colSpan = 9;
+      cell.className = 'px-4 py-10 text-center text-muted';
+      cell.textContent = message;
+      row.append(cell);
+      tbody.append(row);
+    }
+    function render(items: Submission[]) {
+      tbody.replaceChildren();
+      if (!items.length) showEmpty('No submissions match these filters.');
+      for (const item of items) {
+        const row = document.createElement('tr');
+        row.className = 'transition-colors hover:bg-panel-muted/70';
+        addCell(row, item.id, 'font-mono text-xs');
+        addCell(row, item.full_name);
+        addCell(row, item.company_name);
+        addCell(row, item.email);
+        addCell(row, item.inquiry_type);
+        addCell(row, item.subject, 'max-w-[220px] truncate');
+        addCell(row, new Date(item.created_at).toLocaleString());
+        const statusCell = addCell(row, '');
+        const badge = document.createElement('span');
+        badge.className = 'inline-flex rounded-full bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand-strong';
+        badge.textContent = item.status;
+        statusCell.append(badge);
+        const actionCell = addCell(row, '');
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.className = 'min-h-9 rounded-lg border border-line px-3 text-xs font-semibold text-ink hover:bg-panel';
+        open.textContent = 'View';
+        open.addEventListener('click', () => openSubmission(item.id));
+        actionCell.append(open);
+        tbody.append(row);
+      }
+      const shownStart = filteredTotal ? offset + 1 : 0;
+      const shownEnd = Math.min(offset + limit, filteredTotal);
+      byId('paginationLabel').textContent = `Showing ${shownStart}–${shownEnd} of ${filteredTotal}`;
+      previous.disabled = loading || offset === 0;
+      next.disabled = loading || offset + limit >= filteredTotal;
+    }
+    async function load(reset = false) {
+      if (reset) offset = 0;
+      loading = true;
+      previous.disabled = next.disabled = true;
+      announce('Loading submissions…');
+      const params = new URLSearchParams({ offset: String(offset), limit: String(limit), q: search.value, status: statusFilter.value, type: typeFilter.value });
+      try {
+        const response = await fetch(endpoint + '?' + params, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Could not load submissions.');
+        filteredTotal = result.filteredTotal || 0;
+        render(result.submissions || []);
+        byId('countTotal').textContent = String(result.counts?.total ?? 0);
+        byId('countNew').textContent = String(result.counts?.new ?? 0);
+        byId('countProgress').textContent = String(result.counts?.inProgress ?? 0);
+        byId('countResolved').textContent = String(result.counts?.resolved ?? 0);
+        announce('', false);
+      } catch (error) {
+        showEmpty('Contact submissions could not be loaded.');
+        byId('paginationLabel').textContent = 'Inbox unavailable';
+        announce(error instanceof Error ? error.message : 'Contact submissions could not be loaded.');
+      } finally {
+        loading = false;
+        previous.disabled = offset === 0;
+        next.disabled = offset + limit >= filteredTotal;
+      }
+    }
+    async function openSubmission(id: string) {
+      const detailFeedback = byId('detailFeedback');
+      detailFeedback.textContent = '';
+      detailFeedback.classList.add('hidden');
+      try {
+        const response = await fetch(endpoint + '?id=' + encodeURIComponent(id), { headers: { Accept: 'application/json' }, cache: 'no-store' });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Could not open this submission.');
+        current = result.submission as Submission;
+        byId('detailTitle').textContent = current.subject;
+        byId('detailDate').textContent = `ID ${current.id} · ${new Date(current.created_at).toLocaleString()}`;
+        byId('detailName').textContent = current.full_name;
+        byId('detailCompany').textContent = current.company_name || '—';
+        byId('detailEmail').textContent = current.email;
+        byId('detailType').textContent = current.inquiry_type;
+        byId('detailSubject').textContent = current.subject;
+        byId('detailMessage').textContent = current.message;
+        (byId('detailStatus') as HTMLSelectElement).value = current.status;
+        (byId('adminNotes') as HTMLTextAreaElement).value = current.admin_notes || '';
+        dialog.showModal();
+      } catch (error) {
+        announce(error instanceof Error ? error.message : 'Could not open this submission.');
+      }
+    }
+    filters.addEventListener('submit', (event) => { event.preventDefault(); void load(true); });
+    statusFilter.addEventListener('change', () => void load(true));
+    typeFilter.addEventListener('change', () => void load(true));
+    previous.addEventListener('click', () => { offset = Math.max(0, offset - limit); void load(); });
+    next.addEventListener('click', () => { offset += limit; void load(); });
+    byId('exportCsv').addEventListener('click', () => {
+      const params = new URLSearchParams({ export: 'csv', q: search.value, status: statusFilter.value, type: typeFilter.value });
+      window.location.assign(endpoint + '?' + params);
+    });
+    byId('closeDialog').addEventListener('click', () => dialog.close());
+    byId('cancelDialog').addEventListener('click', () => dialog.close());
+    detailForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!current) return;
+      const save = byId('saveSubmission') as HTMLButtonElement;
+      const errorBox = byId('detailFeedback');
+      save.disabled = true;
+      save.textContent = 'Saving…';
+      try {
+        const response = await fetch(endpoint, {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ id: current.id, status: (byId('detailStatus') as HTMLSelectElement).value, adminNotes: (byId('adminNotes') as HTMLTextAreaElement).value }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Could not save changes.');
+        current.status = result.submission.status;
+        current.admin_notes = result.submission.admin_notes;
+        dialog.close();
+        announce('Submission updated.');
+        await load();
+      } catch (error) {
+        errorBox.textContent = error instanceof Error ? error.message : 'Could not save changes.';
+        errorBox.classList.remove('hidden');
+      } finally {
+        save.disabled = false;
+        save.textContent = 'Save changes';
+      }
+    });
+    byId('deleteSubmission').addEventListener('click', async () => {
+      if (!current || !window.confirm('Delete this contact submission permanently?')) return;
+      const errorBox = byId('detailFeedback');
+      try {
+        const response = await fetch(endpoint, {
+          method: 'DELETE', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ id: current.id }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Could not delete this submission.');
+        current = null;
+        dialog.close();
+        announce('Submission deleted.');
+        await load();
+      } catch (error) {
+        errorBox.textContent = error instanceof Error ? error.message : 'Could not delete this submission.';
+        errorBox.classList.remove('hidden');
+      }
+    });
+    void load(true);
+  </script>
+</Layout>

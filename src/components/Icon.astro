@@ -1,0 +1,42 @@
+---
+const { name = 'box', size = 18, class: className = '' } = Astro.props;
+const paths = {
+	box: 'M3.75 7.5 12 3l8.25 4.5v9L12 21l-8.25-4.5v-9Zm0 0L12 12m8.25-4.5L12 12m0 9V12m-4.5-6.5 8.25 4.5',
+	grid: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+	stock: 'M4 7.5h16M4 12h16M4 16.5h16M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+	move: 'M7 7h14m0 0-4-4m4 4-4 4M17 17H3m0 0 4-4m-4 4 4 4',
+	orders: 'M8 4h8m-7-2h6a2 2 0 0 1 2 2v1h2v16H5V5h2V4a2 2 0 0 1 2-2Zm0 8h8m-8 4h8m-8 4h5',
+	calculator: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm1 4h12v3H6V7Zm1 7h.01M12 14h.01M17 14h.01M7 18h.01M12 18h.01M17 18h.01',
+	card: 'M3 5h18v14H3zM3 10h18M7 15h3',
+	chart: 'M4 19V5m0 14h17M8 15l4-4 3 2 5-6M8 9h.01M12 11h.01M15 13h.01',
+	users: 'M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-4A4.5 4.5 0 0 0 3 18.5V20m14-12.5a3.5 3.5 0 0 1 0 7m4 5.5v-1.5a4.5 4.5 0 0 0-3.5-4.38M9.5 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
+	sparkles: 'm12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Zm7 11 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14ZM5 3l.8 2.2L8 6l-2.2.8L5 9l-.8-2.2L2 6l2.2-.8L5 3Z',
+	settings: 'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8 3.5-.1-1.2 1.1-.9-1.5-2.6-1.3.5a7.5 7.5 0 0 0-1.7-1L16.3 4h-3l-.3 1.4a7.5 7.5 0 0 0-1.9 0L10.7 4h-3l-.2 2.8a7.5 7.5 0 0 0-1.7 1l-1.3-.5L3 9.9l1.1.9a7.5 7.5 0 0 0 0 2.4l-1.1.9 1.5 2.6 1.3-.5a7.5 7.5 0 0 0 1.7 1l.2 2.8h3l.4-1.4a7.5 7.5 0 0 0 1.9 0l.3 1.4h3l.2-2.8a7.5 7.5 0 0 0 1.7-1l1.3.5 1.5-2.6-1.1-.9a7.5 7.5 0 0 0 .1-2.7Z',
+
+	search: 'm20 20-4.5-4.5m2-5.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z',
+	plus: 'M12 5v14m-7-7h14',
+	moon: 'M20.7 13.5A8.5 8.5 0 0 1 10.5 3.3a8.7 8.7 0 1 0 10.2 10.2Z',
+	sun: 'M12 3v2m0 14v2m9-9h-2M5 12H3m15.36 6.36-1.42-1.42M7.06 7.06 5.64 5.64m12.72 0-1.42 1.42M7.06 16.94l-1.42 1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+	bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4',
+
+	filter: 'M4 7h16M7 12h10m-7 5h4M6 5v4m12-4v4',
+	refresh: 'M20 7v5h-5M4 17v-5h5m-3.2-2A7 7 0 0 1 18 7l2 5M4 12l2 5a7 7 0 0 0 12.2-1',
+	upload: 'M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4',
+	download: 'M12 4v12m0 0 5-5m-5 5-5-5M4 20h16',
+	edit: 'M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z',
+	copy: 'M8 8V4h12v12h-4M4 8h12v12H4z',
+	trash: 'M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3',
+	close: 'M18 6 6 18M6 6l12 12',
+	chevron: 'm9 18 6-6-6-6',
+	check: 'm5 12 4 4L19 6',
+
+	alert: 'M12 3 2.8 19h18.4L12 3Zm0 6v4m0 3h.01',
+	arrow: 'M7 17 17 7M7 7h10v10',
+	calendar: 'M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z',
+	menu: 'M4 6h16M4 12h16M4 18h16',
+};
+---
+
+<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+	<path d={paths[name] || paths.box} />
+</svg>

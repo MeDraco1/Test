@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout title="Settings" page="settings" description="Workspace preferences and inventory data backup.">
+	<div class="mb-6"><p class="mb-2 text-[10px] font-semibold uppercase tracking-[.16em] text-brand">Workspace</p><h1 class="text-[26px] font-semibold tracking-[-.045em] text-ink sm:text-[30px]">Settings</h1><p class="mt-1.5 text-[13px] text-muted">Choose how values appear and keep a portable copy of your inventory data.</p></div>
+
+	<div class="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(300px,.72fr)]">
+		<section class="rounded-xl border border-line bg-panel p-5 shadow-card sm:p-6">
+			<div class="mb-5 flex items-center gap-3"><span class="grid size-10 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="settings" size={19} /></span><div><h2 class="text-sm font-semibold text-ink">Preferences</h2><p class="mt-0.5 text-[11px] text-muted">Used for this browser and workspace.</p></div></div>
+			<form id="settingsForm" class="space-y-4">
+				<div><label for="workspaceName" class="mb-1.5 block text-[11px] font-medium text-muted">Workspace name</label><input id="workspaceName" name="workspaceName" maxlength="60" class="field-control" placeholder="INVORA" /></div>
+					<div class="grid gap-4 sm:grid-cols-2">
+					<div><label for="currencyCode" class="mb-1.5 block text-[11px] font-medium text-muted">Currency</label><select id="currencyCode" name="currency" class="field-control"><option value="USD">USD · US Dollar</option><option value="AED">AED · UAE Dirham</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British Pound</option><option value="INR">INR · Indian Rupee</option><option value="CAD">CAD · Canadian Dollar</option><option value="AUD">AUD · Australian Dollar</option><option value="JPY">JPY · Japanese Yen</option><option value="SAR">SAR · Saudi Riyal</option></select></div>
+					<div><label for="themePreference" class="mb-1.5 block text-[11px] font-medium text-muted">Appearance</label><select id="themePreference" name="theme" class="field-control"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+				</div>
+				<div class="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4"><p id="settingsSaved" class="text-[11px] text-muted" role="status" aria-live="polite">Preferences are saved in this browser.</p><button type="submit" class="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-xs font-semibold text-white hover:bg-brand-strong"><Icon name="check" size={15} />Save preferences</button></div>
+			</form>
+		</section>
+
+		<div class="space-y-4">
+			<section class="rounded-xl border border-line bg-panel p-5 shadow-card sm:p-6">
+				<div class="mb-4 flex items-center gap-3"><span class="grid size-10 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="sparkles" size={19} /></span><div><h2 class="text-sm font-semibold text-ink">Gemini assistant</h2><p class="mt-0.5 text-[11px] text-muted">Connect Gemini to ask questions and manage records.</p></div></div>
+				<form id="assistantKeyForm" class="space-y-3">
+					<div><label for="assistantApiKey" class="mb-1.5 block text-[11px] font-medium text-muted">Gemini API key</label><input id="assistantApiKey" name="apiKey" type="password" autocomplete="new-password" spellcheck="false" class="field-control" placeholder="Paste your Gemini API key here" /><p class="mt-1.5 text-[10px] leading-4 text-muted">Saved on this computer with Windows protection. Your key and chat context are sent to Google when you use the assistant. Free-tier use has limits and Google may use submitted content to improve its products.</p><a class="mt-1 inline-flex text-[10px] font-semibold text-brand hover:text-brand-strong" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Get a Gemini API key ↗</a></div>
+					<div><label for="assistantModel" class="mb-1.5 block text-[11px] font-medium text-muted">Model</label><select id="assistantModel" class="field-control"><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite · free tier available</option></select><p class="mt-1.5 text-[10px] leading-4 text-muted">Free-tier availability and request limits depend on Google AI Studio. This app's daily token cap is only a local guard; Google controls account quotas.</p></div>
+					<div><label for="assistantTokenLimit" class="mb-1.5 block text-[11px] font-medium text-muted">Daily token cap</label><div class="flex items-center gap-2"><input id="assistantTokenLimit" type="number" min="5000" max="1000000" step="1000" class="field-control" /><button id="saveAssistantLimit" type="button" class="inline-flex h-10 shrink-0 items-center rounded-lg border border-line px-3 text-[11px] font-semibold text-ink hover:bg-panel-muted">Save cap</button></div><p id="assistantUsageStatus" class="mt-1.5 text-[10px] leading-4 text-muted">Loading daily usage...</p></div>
+					<div class="flex flex-wrap items-center gap-2"><button id="saveAssistantKey" type="submit" class="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3.5 text-[11px] font-semibold text-white hover:bg-brand-strong"><Icon name="check" size={14} />Save key</button><button id="removeAssistantKey" type="button" class="inline-flex h-9 items-center rounded-lg border border-line px-3.5 text-[11px] font-semibold text-muted hover:bg-panel-muted">Remove key</button></div>
+					<p id="assistantKeyStatus" class="text-[10px] leading-4 text-muted" role="status" aria-live="polite">Checking saved key…</p>
+				</form>
+			</section>
+			<section class="rounded-xl border border-line bg-panel p-5 shadow-card sm:p-6">
+				<div class="mb-4 flex items-center gap-3"><span class="grid size-10 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="download" size={19} /></span><div><h2 class="text-sm font-semibold text-ink">Data backup</h2><p class="mt-0.5 text-[11px] text-muted">Export a portable JSON snapshot.</p></div></div>
+				<p class="mb-4 text-xs leading-5 text-muted">The backup includes products, suppliers, stock movements, sales orders, and purchase orders currently stored by the app.</p>
+				<button id="downloadBackup" type="button" class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-line bg-panel-muted px-4 text-xs font-semibold text-ink hover:bg-panel"><Icon name="download" size={15} />Download JSON backup</button>
+				<p id="backupStatus" class="mt-3 text-[10px] leading-4 text-muted" role="status" aria-live="polite">Keep a copy somewhere separate from this device.</p>
+			</section>
+			<section class="rounded-xl border border-line bg-panel p-5 shadow-card sm:p-6"><div class="flex items-start gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-lg bg-panel-muted text-muted"><Icon name="box" size={17} /></span><div><h2 class="text-xs font-semibold text-ink">Local data storage</h2><p class="mt-1 text-[11px] leading-5 text-muted">Inventory records are stored by the local app server in <code class="rounded bg-panel-muted px-1">inventory-store.json</code>. Product lists can also be imported or exported as CSV/XLSX from Inventory.</p><a href="/inventory/" class="mt-3 inline-flex text-[11px] font-semibold text-brand hover:text-brand-strong">Open inventory <span class="ml-1" aria-hidden="true">→</span></a></div></div></section>
+		</div>
+	</div>
+	<script>
+		import { initSettings } from '../scripts/settings.js';
+		void initSettings();
+	</script>
+</Layout>

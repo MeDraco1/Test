@@ -1,0 +1,23 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import Icon from '../components/Icon.astro';
+import { supportContacts, isConfiguredContact } from '../config/support';
+
+const xUrl = isConfiguredContact(supportContacts.xUrl) && supportContacts.xUrl.startsWith('https://') ? supportContacts.xUrl : '';
+const instagramUrl = isConfiguredContact(supportContacts.instagramUrl) && supportContacts.instagramUrl.startsWith('https://') ? supportContacts.instagramUrl : '';
+const supportEmail = isConfiguredContact(supportContacts.email) && supportContacts.email.includes('@') ? supportContacts.email : '';
+---
+<PublicLayout title="Support" description="Get help with INVORA inventory, orders, suppliers and account access.">
+  <section class="relative isolate overflow-hidden bg-panel px-5 py-16 sm:px-8 sm:py-24">
+    <div aria-hidden="true" class="absolute -right-28 -top-40 -z-10 size-96 rounded-full bg-brand/15 blur-[90px]"></div>
+    <div class="mx-auto max-w-5xl"><p class="text-xs font-semibold uppercase tracking-[.14em] text-brand-strong">INVORA Support</p><h1 class="mt-4 text-4xl font-semibold tracking-[-.05em] text-ink sm:text-5xl">How can we help you?</h1><p class="mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg">Choose a channel or send a message through the INVORA contact form.</p></div>
+  </section>
+  <section class="bg-canvas px-5 py-14 sm:px-8 sm:py-20">
+    <div class="mx-auto grid max-w-5xl gap-5 md:grid-cols-3">
+      <article class="flex flex-col rounded-2xl border border-line bg-panel p-6"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-strong"><Icon name="arrow" size={20} /></span><h2 class="mt-5 text-lg font-semibold text-ink">X updates</h2><p class="mt-2 flex-1 text-sm leading-6 text-muted">Follow INVORA for product announcements and updates.</p>{xUrl ? <a href={xUrl} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong">Visit X <Icon name="arrow" size={15} /></a> : <span class="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-panel-muted px-4 text-sm font-medium text-muted">Profile not configured</span>}</article>
+      <article class="flex flex-col rounded-2xl border border-line bg-panel p-6"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-strong"><Icon name="users" size={20} /></span><h2 class="mt-5 text-lg font-semibold text-ink">Instagram</h2><p class="mt-2 flex-1 text-sm leading-6 text-muted">Stay connected with INVORA and discover product updates.</p>{instagramUrl ? <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong">Visit Instagram <Icon name="arrow" size={15} /></a> : <span class="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-panel-muted px-4 text-sm font-medium text-muted">Profile not configured</span>}</article>
+      <article class="flex flex-col rounded-2xl border border-line bg-panel p-6"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-strong"><Icon name="card" size={20} /></span><h2 class="mt-5 text-lg font-semibold text-ink">Email support</h2><p class="mt-2 flex-1 text-sm leading-6 text-muted">Have a question or need assistance? Reach out to our support team.</p>{supportEmail ? <a href={'mailto:' + supportEmail} class="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong">Email support <Icon name="arrow" size={15} /></a> : <span class="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-panel-muted px-4 text-sm font-medium text-muted">Email not configured</span>}</article>
+    </div>
+    <div class="mx-auto mt-8 flex max-w-5xl flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-brand-soft p-6 sm:flex-row sm:items-center"><div><h2 class="font-semibold text-ink">Need to contact us directly?</h2><p class="mt-1 text-sm text-muted">Send a message through our contact form.</p></div><a href="/contact/direct/" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong">Contact INVORA <Icon name="arrow" size={15} /></a></div>
+  </section>
+</PublicLayout>

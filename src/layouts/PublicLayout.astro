@@ -1,0 +1,159 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+const { title = 'INVORA', description = 'Inventory, sales, purchasing and business insights in one platform.' } = Astro.props;
+const isHome = Astro.url.pathname === '/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7fc" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/invora-logo-transparent.png" />
+    <title>{title} · INVORA</title>
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('inventory-pro-theme-v1');
+        const legacy = localStorage.getItem('dark-mode');
+        const preference = ['light', 'dark', 'system'].includes(saved) ? saved : legacy === null ? 'system' : legacy === 'false' ? 'light' : 'dark';
+        const resolved = preference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
+        document.documentElement.dataset.theme = resolved;
+        document.documentElement.dataset.themePreference = preference;
+      } catch {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.themePreference = 'system';
+      }
+    </script>
+  </head>
+  <body class="bg-canvas text-ink">
+    <a href="#main" class="sr-only z-50 rounded-md bg-panel px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:shadow-popover">Skip to content</a>
+    <div class="min-h-screen overflow-hidden bg-canvas text-ink">
+      <header data-home-header={isHome ? 'true' : undefined} class:list={['site-header z-40 border-b transition-colors duration-300', isHome ? 'fixed inset-x-0 top-0 border-transparent bg-[#101027]/35 text-white backdrop-blur-sm' : 'sticky top-0 border-line bg-canvas/90 text-ink backdrop-blur-xl']}>
+        {isHome ? (
+          <nav class="home-site-nav mx-auto min-h-[72px] max-w-[1600px] px-4 sm:px-8" aria-label="Main navigation">
+            <div class="home-navigation">
+              <details class="home-mobile-menu relative">
+                <summary class="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b4a2ff]" aria-label="Open site navigation"><Icon name="menu" size={18} /></summary>
+                <div class="absolute left-0 top-12 z-50 grid min-w-48 gap-1 border border-white/15 bg-[#17152b]/95 p-2 text-sm text-white shadow-popover backdrop-blur-xl">
+                  <a class="px-3 py-2.5 hover:bg-white/10" href="/">Home</a>
+                  <a class="px-3 py-2.5 hover:bg-white/10" href="/#platform">Platform</a>
+                  <a class="px-3 py-2.5 hover:bg-white/10" href="/contact/">Contact</a>
+                  <a class="px-3 py-2.5 hover:bg-white/10" href="/about/">About us</a>
+                  <a class="px-3 py-2.5 hover:bg-white/10" href="/login/">Log in</a>
+                </div>
+              </details>
+              <div class="home-desktop-links" aria-label="Explore INVORA">
+                <a href="/">Home</a>
+                <a href="/#platform">Platform</a>
+                <a href="/contact/">Contact</a>
+                <a href="/about/">About us</a>
+              </div>
+            </div>
+            <a href="/" class="home-brand rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b4a2ff]" aria-label="INVORA home">
+              <img src="/invora-logo.svg" alt="INVORA" width="150" height="40" class="h-7 w-auto sm:h-9" />
+            </a>
+            <div class="home-actions">
+              <button id="themeToggle" type="button" class="grid size-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b4a2ff]" aria-label="Appearance: system. Activate to use light theme." title="Appearance: system. Activate to use light theme.">
+                <span id="themeIcon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zM9 20h6m-3-4v4" /></svg></span>
+              </button>
+              <a class="home-login-link" href="/login/" aria-label="Log in"><Icon name="users" size={19} /><span>Log in</span></a>
+              <a class="home-start-link" href="/signup/"><span class="home-start-label">Get Started</span><Icon name="arrow" size={15} /></a>
+            </div>
+          </nav>
+        ) : (
+          <nav class="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-5 sm:px-8" aria-label="Main navigation">
+            <a href="/" class="inline-flex shrink-0 items-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand" aria-label="INVORA home">
+              <img src="/invora-logo-dark.svg" alt="INVORA" width="150" height="40" class="h-7 w-auto sm:h-9" />
+            </a>
+            <div class="hidden items-center gap-7 text-sm font-medium text-muted sm:flex">
+              <a class="transition-colors hover:text-ink" href="/#platform">Platform</a>
+              <a class="transition-colors hover:text-ink" href="/about/">About</a>
+              <a class="transition-colors hover:text-ink" href="/pricing/">Pricing</a>
+            </div>
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <details class="relative sm:hidden">
+                <summary class="grid size-9 cursor-pointer list-none place-items-center rounded-lg border border-line text-muted hover:bg-panel-muted hover:text-ink sm:size-10" aria-label="Site navigation"><Icon name="menu" size={18} /></summary>
+                <div class="absolute right-0 top-12 z-50 grid min-w-44 gap-1 rounded-xl border border-line bg-panel p-2 text-sm shadow-popover">
+                  <a class="rounded-lg px-3 py-2.5 font-medium text-ink hover:bg-panel-muted" href="/#platform">Platform</a>
+                  <a class="rounded-lg px-3 py-2.5 font-medium text-ink hover:bg-panel-muted" href="/about/">About</a>
+                  <a class="rounded-lg px-3 py-2.5 font-medium text-ink hover:bg-panel-muted" href="/pricing/">Pricing</a>
+                  <a class="rounded-lg px-3 py-2.5 font-medium text-ink hover:bg-panel-muted" href="/login/">Log in</a>
+                </div>
+              </details>
+              <button id="themeToggle" type="button" class="grid size-9 place-items-center rounded-lg border border-line text-muted transition-colors hover:bg-panel-muted hover:text-ink sm:size-10" aria-label="Appearance: system. Activate to use light theme." title="Appearance: system. Activate to use light theme.">
+                <span id="themeIcon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zM9 20h6m-3-4v4" /></svg></span>
+              </button>
+              <a class="hidden min-h-10 items-center rounded-lg px-3 text-sm font-medium text-muted transition-colors hover:text-ink sm:inline-flex" href="/login/">Log in</a>
+              <a class="inline-flex min-h-10 items-center justify-center gap-1.5 border border-brand bg-brand px-3 text-xs font-semibold text-white transition-all hover:border-brand-strong hover:bg-brand-strong sm:px-4 sm:text-sm" href="/signup/"><span class="sm:hidden">Start</span><span class="hidden sm:inline">Get Started</span><Icon name="arrow" size={14} /></a>
+            </div>
+          </nav>
+        )}
+      </header>
+      <main id="main" data-motion-page={Astro.url.pathname}><slot /></main>
+      <footer data-motion-reveal class="editorial-footer bg-[#101027] text-white">
+        <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-12">
+          <div>
+            <a href="/" aria-label="INVORA home" class="inline-flex rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b4a2ff]"><img src="/invora-logo.svg" alt="INVORA" width="165" height="44" class="h-10 w-auto" /></a>
+            <p class="mt-4 font-editorial text-2xl text-[#d5ceff]">Run Your Business with Clarity.</p>
+            <p class="mt-3 max-w-sm text-sm leading-6 text-[#c0bdd4]">Inventory, orders, suppliers and business insights in one connected workspace.</p>
+            <a href="/support/" class="mt-5 inline-flex min-h-10 items-center gap-2 border border-white/20 px-3 font-mono text-[10px] uppercase tracking-[.12em] text-[#e5e2f2] transition-colors hover:border-[#8b6cff] hover:bg-white/[.06]">Visit support centre <span aria-hidden="true">↗</span></a>
+          </div>
+          <nav aria-label="Product links">
+            <h2 class="font-mono text-[10px] font-medium uppercase tracking-[.18em] text-[#d5ceff]">Explore</h2>
+            <ul class="mt-4 space-y-3 text-sm text-[#c0bdd4]">
+              <li><a class="transition-colors hover:text-white" href="/#platform">Platform</a></li>
+              <li><a class="transition-colors hover:text-white" href="/inventory/">Inventory</a></li>
+              <li><a class="transition-colors hover:text-white" href="/reports/">Reports</a></li>
+              <li><a class="transition-colors hover:text-white" href="/assistant/">AI assistant</a></li>
+              <li><a class="transition-colors hover:text-white" href="/pricing/">Pricing</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Company links">
+            <h2 class="font-mono text-[10px] font-medium uppercase tracking-[.18em] text-[#d5ceff]">Company</h2>
+            <ul class="mt-4 space-y-3 text-sm text-[#c0bdd4]">
+              <li><a class="transition-colors hover:text-white" href="/about/">About us</a></li>
+              <li><a class="transition-colors hover:text-white" href="/contact/">Contact</a></li>
+              <li><a class="transition-colors hover:text-white" href="/support/">Support centre</a></li>
+              <li><a class="transition-colors hover:text-white" href="/privacy/">Privacy policy <span class="text-xs text-[#aaa5c0]">(draft)</span></a></li>
+              <li><a class="transition-colors hover:text-white" href="/terms/">Terms of service <span class="text-xs text-[#aaa5c0]">(draft)</span></a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Account links">
+            <h2 class="font-mono text-[10px] font-medium uppercase tracking-[.18em] text-[#d5ceff]">Your account</h2>
+            <ul class="mt-4 space-y-3 text-sm text-[#c0bdd4]">
+              <li><a class="transition-colors hover:text-white" href="/login/">Log in</a></li>
+              <li><a class="transition-colors hover:text-white" href="/signup/">Create an account</a></li>
+              <li><a class="transition-colors hover:text-white" href="/dashboard/">Open workspace</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="border-t border-white/10">
+          <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 font-mono text-[10px] uppercase tracking-[.12em] text-[#aaa5c0] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p>© {new Date().getFullYear()} INVORA. All rights reserved.</p>
+            <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer legal and contact links"><a class="transition-colors hover:text-white" href="/privacy/">Privacy</a><a class="transition-colors hover:text-white" href="/terms/">Terms</a><a class="transition-colors hover:text-white" href="/support/">Contact support</a></nav>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      import { initThemeControl } from '../scripts/theme.js';
+      import { initMotion } from '../scripts/motion-system.js';
+      import '../scripts/auth-forms.js';
+      initThemeControl();
+      initMotion();
+      const homeHeader = document.querySelector('[data-home-header]');
+      if (homeHeader) {
+        const updateHeader = () => homeHeader.toggleAttribute('data-scrolled', window.scrollY > 24);
+        updateHeader();
+        window.addEventListener('scroll', updateHeader, { passive: true });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,190 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+<PublicLayout title="Run Your Business with Clarity" description="INVORA brings products, inventory, stock operations, sales and purchase orders, suppliers, reports and an optional Gemini assistant into one organized platform.">
+  <section class="invora-hero relative isolate flex min-h-[92svh] flex-col overflow-hidden bg-[#101027] text-white sm:min-h-screen">
+    <div class="invora-hero-image absolute inset-0" aria-hidden="true"></div>
+    <div class="invora-hero-shade absolute inset-0" aria-hidden="true"></div>
+    <div class="hero-orbit" data-hero-orbit role="group" aria-label="Interactive model of connected inventory records">
+      <div class="hero-orbit-topline"><span>WORKSPACE MODEL</span><span>01 — 03</span></div>
+      <div class="hero-orbit-stage" data-orbit-stage>
+        <div class="orbit-plane orbit-plane-back" aria-hidden="true"></div>
+        <div class="orbit-ring orbit-ring-one" aria-hidden="true"></div>
+        <div class="orbit-ring orbit-ring-two" aria-hidden="true"></div>
+        <div class="orbit-node node-products" aria-hidden="true"><span class="node-glyph">▦</span><span>PRODUCTS</span><i></i></div>
+        <div class="orbit-node node-movements" aria-hidden="true"><span class="node-glyph">↗</span><span>STOCK MOVES</span><i></i></div>
+        <div class="orbit-node node-orders" aria-hidden="true"><span class="node-glyph">▤</span><span>ORDERS</span><i></i></div>
+        <div class="orbit-core" aria-hidden="true"><img src="/invora-logo.svg" alt="" width="110" height="32" /><span data-orbit-core-label>One catalog</span></div>
+      </div>
+      <div class="hero-orbit-controls" role="group" aria-label="Explore the workspace model">
+        <button type="button" data-orbit-mode="catalog" aria-pressed="true">Products</button>
+        <button type="button" data-orbit-mode="movement" aria-pressed="false">Stock moves</button>
+        <button type="button" data-orbit-mode="orders" aria-pressed="false">Orders</button>
+      </div>
+      <p class="hero-orbit-caption" data-orbit-caption aria-live="polite">A searchable home for every product record.</p>
+    </div>
+    <div class="invora-hero-content mx-auto grid w-full max-w-[1600px] flex-1 grid-rows-[auto_1fr] px-5 pb-[10.5rem] pt-28 sm:px-8 sm:pb-32 sm:pt-32">
+      <div class="max-w-xl" data-reveal>
+        <p data-motion-item class="font-mono text-[10px] uppercase tracking-[.2em] text-[#e8e3ff] sm:text-xs">INVORA <span class="px-2 text-[#b4a2ff]">/</span> BUSINESS MANAGEMENT</p>
+        <p data-motion-item class="mt-4 max-w-md text-sm leading-6 text-white/85 sm:text-base sm:leading-7">Manage inventory, sales, purchases and business information from one organized platform.</p>
+        <a data-motion-item href="#platform" class="hero-explore-link mt-5">Explore the platform <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="invora-hero-title self-end" data-reveal>
+        <h1 data-motion-item class="font-editorial">Run Your Business <span>with Clarity.</span></h1>
+      </div>
+    </div>
+    <div class="hero-category-strip absolute inset-x-0 bottom-0 border-t border-white/25 bg-[#101027]/70 backdrop-blur-md">
+      <div class="mx-auto grid max-w-[1600px] grid-cols-2 gap-x-6 gap-y-3 px-5 py-4 sm:grid-cols-3 sm:px-8 lg:grid-cols-5">
+        <p class="font-mono text-[9px] uppercase tracking-[.15em] text-white/55 sm:col-span-3 lg:col-span-1">One workspace for</p>
+        <a href="/inventory/" class="border-l border-white/25 pl-3 text-sm text-white/90 hover:text-white">Products & inventory <span class="ml-1 text-[#b4a2ff]" aria-hidden="true">↗</span></a>
+        <a href="/operations/" class="border-l border-white/25 pl-3 text-sm text-white/90 hover:text-white">Stock operations <span class="ml-1 text-[#b4a2ff]" aria-hidden="true">↗</span></a>
+        <a href="/orders/" class="border-l border-white/25 pl-3 text-sm text-white/90 hover:text-white">Sales & purchases <span class="ml-1 text-[#b4a2ff]" aria-hidden="true">↗</span></a>
+        <a href="/reports/" class="border-l border-white/25 pl-3 text-sm text-white/90 hover:text-white">Reports & insights <span class="ml-1 text-[#b4a2ff]" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initLandingScene } from '../scripts/landing-scene.js';
+    initLandingScene();
+  </script>
+
+  <section id="platform" class="editorial-section scroll-mt-16 bg-canvas px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.82fr_1.18fr] lg:gap-24">
+      <div data-reveal>
+        <p class="editorial-kicker">01 <span>/</span> A CONNECTED WORKSPACE</p>
+        <h2 class="editorial-heading mt-6">Make the moving parts easier to see.</h2>
+      </div>
+      <div class="lg:pt-14" data-reveal>
+        <p class="max-w-2xl text-lg leading-8 text-muted">Products, stock changes, orders and supplier records belong to the same business story. INVORA brings those everyday records together, so you can move between the detail and the wider picture.</p>
+        <a href="/signup/" class="editorial-link mt-8">Create a free workspace <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="mx-auto mt-16 max-w-7xl border-y border-line sm:mt-24">
+      <div class="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
+        <a href="/inventory/" class="editorial-row group" data-reveal><span class="font-mono text-[10px] text-brand">A / CATALOG</span><span class="font-editorial text-3xl text-ink">Products</span><span class="text-muted transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
+        <a href="/operations/" class="editorial-row group" data-reveal><span class="font-mono text-[10px] text-brand">B / ACTIVITY</span><span class="font-editorial text-3xl text-ink">Stock movements</span><span class="text-muted transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
+        <a href="/orders/" class="editorial-row group" data-reveal><span class="font-mono text-[10px] text-brand">C / ORDERS</span><span class="font-editorial text-3xl text-ink">Sales & purchases</span><span class="text-muted transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section border-y border-line bg-panel px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-20">
+      <div data-reveal>
+        <p class="editorial-kicker">02 <span>/</span> INVENTORY & PRODUCT MANAGEMENT</p>
+        <h2 class="editorial-heading mt-6">Start with a well-kept product record.</h2>
+        <p class="mt-6 max-w-lg text-base leading-7 text-muted">Keep product details, categories, costs, quantities and reorder levels in one searchable catalogue. Review stock history when you need to understand what changed.</p>
+        <a href="/inventory/" class="editorial-link mt-8">Explore inventory <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="editorial-product-panel" data-reveal aria-label="Illustrative product record">
+        <div class="flex items-start justify-between border-b border-white/15 pb-5">
+          <div><p class="font-mono text-[9px] uppercase tracking-[.16em] text-[#b4a2ff]">WORKSPACE / PRODUCT RECORD</p><h3 class="mt-3 font-editorial text-3xl text-white sm:text-4xl">A considered catalogue.</h3></div>
+          <span class="font-mono text-[10px] text-white/50">INVORA</span>
+        </div>
+        <dl class="mt-3">
+          <div class="product-line"><dt>Product details</dt><dd>Names, categories & descriptions</dd></div>
+          <div class="product-line"><dt>Stock levels</dt><dd>Quantity on hand & reorder points</dd></div>
+          <div class="product-line"><dt>Movement history</dt><dd>Recorded receipts, issues & adjustments</dd></div>
+          <div class="product-line"><dt>Portable records</dt><dd>Import & export inventory data</dd></div>
+        </dl>
+        <p class="mt-6 font-mono text-[9px] uppercase tracking-[.12em] text-white/45">Illustrative interface · no business data shown</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section bg-[#101027] px-5 py-20 text-white sm:px-8 sm:py-28">
+    <div class="mx-auto max-w-7xl">
+      <div class="grid gap-8 md:grid-cols-[.7fr_1.3fr] md:items-end">
+        <div data-reveal><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#b4a2ff]">03 <span class="px-1">/</span> BUSINESS WORKFLOWS</p><h2 class="mt-5 font-editorial text-5xl leading-none tracking-[-.03em] sm:text-6xl">From order to overview.</h2></div>
+        <p class="max-w-2xl text-base leading-7 text-white/65 md:justify-self-end" data-reveal>Follow sales and purchase orders alongside the products and suppliers they involve. Then use the reports built from your workspace records to review activity in context.</p>
+      </div>
+      <div class="mt-14 grid border-t border-white/20 md:grid-cols-2 md:divide-x md:divide-white/20">
+        <a href="/orders/" class="workflow-panel group" data-reveal>
+          <span class="font-mono text-[10px] uppercase tracking-[.14em] text-[#b4a2ff]">01 — RECORD THE WORK</span>
+          <h3 class="mt-10 font-editorial text-4xl text-white sm:text-5xl">Sales & purchases</h3>
+          <p class="mt-4 max-w-md leading-7 text-white/65">Track sales orders, purchase orders and supplier records in the same workspace as your inventory.</p>
+          <span class="mt-9 inline-flex items-center gap-3 border-b border-white/35 pb-2 text-sm text-white">View order workflows <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></span>
+        </a>
+        <a href="/reports/" class="workflow-panel group" data-reveal>
+          <span class="font-mono text-[10px] uppercase tracking-[.14em] text-[#b4a2ff]">02 — REVIEW THE PATTERN</span>
+          <h3 class="mt-10 font-editorial text-4xl text-white sm:text-5xl">Reports & analytics</h3>
+          <p class="mt-4 max-w-md leading-7 text-white/65">Explore inventory value and movement, order performance, supplier purchases and category summaries.</p>
+          <span class="mt-9 inline-flex items-center gap-3 border-b border-white/35 pb-2 text-sm text-white">Explore reports <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section bg-canvas px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_.9fr] lg:items-center lg:gap-24">
+      <div data-reveal>
+        <p class="editorial-kicker">04 <span>/</span> A NOTE ON INVOICES</p>
+        <h2 class="editorial-heading mt-6">Some parts of the work are still ahead.</h2>
+        <p class="mt-6 max-w-xl text-base leading-7 text-muted">Invoice and receipt creation is not available in the current INVORA web release. We’ll describe it here when it’s ready; for now, the platform focuses on inventory, orders, suppliers and reports.</p>
+      </div>
+      <div class="border-y border-line py-7" data-reveal>
+        <p class="font-mono text-[10px] uppercase tracking-[.15em] text-brand">CURRENT WEB RELEASE</p>
+        <ul class="mt-4 divide-y divide-line">
+          <li class="flex items-center justify-between gap-5 py-4"><span class="text-ink">Products, stock & movements</span><span class="font-mono text-[9px] uppercase tracking-wide text-brand">Available</span></li>
+          <li class="flex items-center justify-between gap-5 py-4"><span class="text-ink">Sales & purchase orders</span><span class="font-mono text-[9px] uppercase tracking-wide text-brand">Available</span></li>
+          <li class="flex items-center justify-between gap-5 py-4"><span class="text-ink">Invoice & receipt creation</span><span class="font-mono text-[9px] uppercase tracking-wide text-muted">Not available yet</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section border-y border-line bg-panel px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-24">
+      <div class="order-2 border border-line bg-canvas p-6 sm:p-8 lg:order-1" data-reveal>
+        <p class="font-mono text-[9px] uppercase tracking-[.16em] text-brand">OPTIONAL GEMINI ASSISTANT</p>
+        <div class="mt-7 border-l-2 border-brand pl-5">
+          <p class="font-editorial text-3xl leading-tight text-ink sm:text-4xl">Ask a question of the records you already keep.</p>
+          <p class="mt-4 text-sm leading-6 text-muted">Connect your own Gemini API key to use the assistant with workspace information.</p>
+        </div>
+        <p class="mt-8 border-t border-line pt-4 font-mono text-[9px] leading-5 text-subtle">YOUR KEY · YOUR GOOGLE ACCOUNT · SUBJECT TO GOOGLE TERMS & QUOTAS</p>
+      </div>
+      <div class="order-1 lg:order-2" data-reveal>
+        <p class="editorial-kicker">05 <span>/</span> AI ASSISTANCE, ON YOUR TERMS</p>
+        <h2 class="editorial-heading mt-6">Your data. Your key. Your choice.</h2>
+        <p class="mt-6 max-w-xl text-base leading-7 text-muted">The INVORA assistant is optional. Each business connects and manages its own Gemini API key; Google processes prompts sent to its service. You decide whether to enable it.</p>
+        <a href="/assistant/" class="editorial-link mt-8">About the assistant <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section bg-canvas px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto max-w-7xl">
+      <div class="grid gap-8 md:grid-cols-[.8fr_1.2fr] md:items-end">
+        <div data-reveal><p class="editorial-kicker">06 <span>/</span> MADE FOR EVERYDAY OPERATIONS</p><h2 class="editorial-heading mt-6">A steadier view of the work behind the sale.</h2></div>
+        <p class="max-w-xl leading-7 text-muted md:justify-self-end" data-reveal>For businesses that handle physical products and want their catalogue, stock activity and order records close at hand.</p>
+      </div>
+      <div class="mt-14 grid border-t border-line md:grid-cols-3 md:divide-x md:divide-line">
+        <article class="usecase-panel" data-reveal><p class="font-mono text-[9px] uppercase tracking-[.15em] text-brand">RETAIL & ONLINE SELLERS</p><h3 class="mt-6 font-editorial text-3xl text-ink">Know what’s on hand.</h3><p class="mt-3 text-sm leading-6 text-muted">Search product records, review quantities and keep sales and purchase orders nearby.</p></article>
+        <article class="usecase-panel" data-reveal><p class="font-mono text-[9px] uppercase tracking-[.15em] text-brand">SMALL TEAMS</p><h3 class="mt-6 font-editorial text-3xl text-ink">Keep changes visible.</h3><p class="mt-3 text-sm leading-6 text-muted">Record stock received, issued or adjusted, then refer back to movement history.</p></article>
+        <article class="usecase-panel" data-reveal><p class="font-mono text-[9px] uppercase tracking-[.15em] text-brand">GROWING OPERATIONS</p><h3 class="mt-6 font-editorial text-3xl text-ink">Review the wider picture.</h3><p class="mt-3 text-sm leading-6 text-muted">Use reports and supplier records to find context in the information you maintain.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section bg-[#e8e3ff] px-5 py-20 text-[#101027] sm:px-8 sm:py-28">
+    <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
+      <div data-reveal><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#4930e7]">07 <span class="px-1">/</span> WHY INVORA</p><h2 class="mt-6 font-editorial text-5xl leading-[.98] tracking-[-.035em] sm:text-6xl">Clarity comes from the details.</h2></div>
+      <div class="grid divide-y divide-[#bcb4dc] border-y border-[#bcb4dc] sm:grid-cols-2 sm:divide-x sm:divide-y-0" data-reveal>
+        <div class="py-6 sm:pr-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#5b3fff]">01 / RELATED RECORDS</p><p class="mt-4 font-editorial text-2xl">Keep the context close.</p><p class="mt-2 text-sm leading-6 text-[#514f68]">Products, suppliers, orders and stock activity connect in one workspace.</p></div>
+        <div class="py-6 sm:pl-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#5b3fff]">02 / PRACTICAL CONTROL</p><p class="mt-4 font-editorial text-2xl">Work at your pace.</p><p class="mt-2 text-sm leading-6 text-[#514f68]">Set reorder levels, choose preferences and export inventory records.</p></div>
+        <div class="py-6 sm:pr-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#5b3fff]">03 / USEFUL OVERVIEWS</p><p class="mt-4 font-editorial text-2xl">See beyond a single list.</p><p class="mt-2 text-sm leading-6 text-[#514f68]">Review movement, inventory value, orders and supplier summaries.</p></div>
+        <div class="py-6 sm:pl-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#5b3fff]">04 / OPTIONAL AI</p><p class="mt-4 font-editorial text-2xl">Choose when to connect.</p><p class="mt-2 text-sm leading-6 text-[#514f68]">The Gemini assistant uses a key you provide and manage yourself.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section relative isolate overflow-hidden bg-[#101027] px-5 py-24 text-white sm:px-8 sm:py-32">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-40 top-[-16rem] -z-10 size-[42rem] rounded-full bg-[#5b3fff]/20 blur-[100px]"></div>
+    <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_auto] md:items-end" data-reveal>
+      <div><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#b4a2ff]">INVORA / START WITH CLARITY</p><h2 class="mt-6 max-w-3xl font-editorial text-5xl leading-[.96] tracking-[-.035em] sm:text-7xl">Bring your business into focus.</h2><p class="mt-5 max-w-2xl text-base leading-7 text-white/70">Create a free workspace and see your products, stock changes, and orders in one place.</p></div>
+      <a href="/signup/" class="inline-flex min-h-12 items-center justify-center gap-3 border border-[#8b6cff] bg-[#5b3fff] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#4930e7]">Get Started <Icon name="arrow" size={16} /></a>
+    </div>
+  </section>
+</PublicLayout>

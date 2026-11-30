@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout title="Inventory" page="inventory" description="Manage products, pricing, locations, and stock levels.">
+	<div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+		<div><p class="mb-2 text-[10px] font-semibold uppercase tracking-[.16em] text-brand">Catalog</p><h1 class="text-[26px] font-semibold tracking-[-.045em] text-ink sm:text-[30px]">Inventory</h1><p class="mt-1.5 text-[13px] text-muted">Keep product details, prices, and stock levels in one place.</p></div>
+		<div class="flex flex-wrap items-center gap-2">
+			<button id="importButton" type="button" class="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-panel px-3 text-xs font-semibold text-ink transition-colors hover:bg-panel-muted"><Icon name="upload" size={15} />Import</button>
+			<div class="relative"><button id="exportMenuButton" type="button" class="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-panel px-3 text-xs font-semibold text-ink transition-colors hover:bg-panel-muted" aria-expanded="false" aria-controls="exportMenu"><Icon name="download" size={15} />Export</button><div id="exportMenu" class="absolute right-0 top-11 z-10 hidden w-44 rounded-lg border border-line bg-panel p-1 shadow-popover"><button id="exportCsvButton" type="button" class="block w-full rounded-md px-3 py-2 text-left text-xs text-ink hover:bg-panel-muted">Export CSV</button><button id="exportExcelButton" type="button" class="block w-full rounded-md px-3 py-2 text-left text-xs text-ink hover:bg-panel-muted">Export Excel</button><button id="downloadTemplateButton" type="button" class="block w-full rounded-md px-3 py-2 text-left text-xs text-ink hover:bg-panel-muted">Download CSV template</button></div></div>
+			<button id="addProductButton" type="button" class="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-brand-strong"><Icon name="plus" size={15} />Add product</button>
+		</div>
+	</div>
+
+	<section class="grid gap-3 sm:grid-cols-3" aria-label="Inventory counts">
+		<article class="flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3.5 shadow-card"><span class="grid size-9 place-items-center rounded-lg bg-brand-soft text-brand"><Icon name="stock" size={18} /></span><span><span class="block text-[10px] font-medium text-muted">Products</span><strong id="inventoryTotalCount" class="mt-0.5 block text-lg font-semibold text-ink">—</strong></span></article>
+		<article class="flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3.5 shadow-card"><span class="grid size-9 place-items-center rounded-lg bg-warning-soft text-warning"><Icon name="alert" size={18} /></span><span><span class="block text-[10px] font-medium text-muted">At reorder point</span><strong id="inventoryLowCount" class="mt-0.5 block text-lg font-semibold text-ink">—</strong></span></article>
+		<article class="flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3.5 shadow-card"><span class="grid size-9 place-items-center rounded-lg bg-panel-muted text-muted"><Icon name="box" size={18} /></span><span><span class="block text-[10px] font-medium text-muted">Stock value at cost</span><strong id="inventoryValue" class="mt-0.5 block text-lg font-semibold text-ink">—</strong></span></article>
+	</section>
+
+	<section class="mt-4 rounded-xl border border-line bg-panel shadow-card" aria-label="Product list">
+		<div class="flex flex-col gap-3 border-b border-line p-4 lg:flex-row lg:items-center lg:justify-between sm:p-5">
+			<div class="relative w-full lg:max-w-[340px]"><label for="inventorySearch" class="sr-only">Search products</label><Icon name="search" size={15} class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-subtle" /><input id="inventorySearch" name="q" type="search" autocomplete="off" placeholder="Search by name, SKU, barcode…" class="field-control !h-10 !min-h-10 pl-9 text-xs" /></div>
+			<div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+				<label class="sr-only" for="stockFilter">Stock status</label><select id="stockFilter" class="field-control !h-10 !min-h-10 text-xs"><option value="all">All stock</option><option value="low">Low stock</option><option value="out">Out of stock</option><option value="healthy">In stock</option></select>
+				<label class="sr-only" for="categoryFilter">Category</label><select id="categoryFilter" class="field-control !h-10 !min-h-10 text-xs"><option value="all">All categories</option></select>
+				<label class="sr-only" for="statusFilter">Product status</label><select id="statusFilter" class="field-control !h-10 !min-h-10 text-xs"><option value="all">All statuses</option><option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option></select>
+				<label class="sr-only" for="sortFilter">Sort products</label><select id="sortFilter" class="field-control !h-10 !min-h-10 text-xs"><option value="updated">Recently updated</option><option value="name">Name A–Z</option><option value="quantity-asc">Stock: low to high</option><option value="quantity-desc">Stock: high to low</option><option value="value-desc">Cost value: high to low</option></select>
+			</div>
+		</div>
+		<div id="bulkToolbar" class="hidden items-center gap-2 border-b border-line bg-brand-soft px-4 py-2.5 sm:px-5">
+			<span id="selectedCount" class="mr-auto text-xs font-medium text-brand-strong">0 selected</span>
+			<button id="bulkActivateButton" type="button" class="rounded-md border border-line bg-panel px-2.5 py-1.5 text-[11px] font-semibold text-ink hover:bg-panel-muted">Set active</button>
+			<button id="bulkArchiveButton" type="button" class="rounded-md border border-line bg-panel px-2.5 py-1.5 text-[11px] font-semibold text-ink hover:bg-panel-muted">Archive</button>
+			<button id="bulkDeleteButton" type="button" class="rounded-md border border-danger/30 bg-panel px-2.5 py-1.5 text-[11px] font-semibold text-danger hover:bg-danger-soft">Delete</button>
+		</div>
+		<div class="overflow-x-auto">
+			<table class="w-full min-w-[930px] text-left text-xs">
+				<thead class="bg-panel-muted text-[10px] font-semibold uppercase tracking-[.08em] text-muted"><tr>
+					<th class="w-10 px-4 py-3"><input id="selectVisible" type="checkbox" aria-label="Select visible products" class="size-4 rounded border-line accent-brand" /></th>
+					<th class="px-3 py-3 font-semibold">Product</th><th class="px-3 py-3 font-semibold">SKU / Category</th><th class="px-3 py-3 text-right font-semibold">Stock</th><th class="px-3 py-3 font-semibold">Status</th><th class="px-3 py-3 text-right font-semibold">Cost</th><th class="px-3 py-3 text-right font-semibold">Selling price</th><th class="px-4 py-3 text-right font-semibold">Actions</th>
+				</tr></thead>
+				<tbody id="inventoryRows" class="divide-y divide-line"><tr><td colspan="8" class="px-5 py-12 text-center text-xs text-muted">Loading products…</td></tr></tbody>
+			</table>
+		</div>
+		<div class="flex flex-col gap-2 border-t border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+			<p id="inventoryRange" class="text-[11px] text-muted">Loading products…</p>
+			<div class="flex items-center gap-2"><button id="previousPage" type="button" class="grid size-8 place-items-center rounded-md border border-line text-muted hover:bg-panel-muted disabled:cursor-not-allowed disabled:opacity-40" aria-label="Previous page"><Icon name="chevron" size={14} class="rotate-180" /></button><span id="pageLabel" class="min-w-16 text-center text-[11px] text-muted">Page 1</span><button id="nextPage" type="button" class="grid size-8 place-items-center rounded-md border border-line text-muted hover:bg-panel-muted disabled:cursor-not-allowed disabled:opacity-40" aria-label="Next page"><Icon name="chevron" size={14} /></button></div>
+		</div>
+	</section>
+
+	<dialog id="productDialog" class="w-[min(820px,calc(100vw-1.5rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-line bg-panel p-0 text-ink shadow-popover">
+		<form id="productForm" class="p-5 sm:p-7" novalidate>
+			<div class="mb-5 flex items-start justify-between gap-4 border-b border-line pb-4"><div><p class="text-[10px] font-semibold uppercase tracking-[.15em] text-brand">Product details</p><h2 id="productDialogTitle" class="mt-1 text-xl font-semibold tracking-[-.03em]">Add product</h2><p class="mt-1 text-xs text-muted">Prices use your selected currency. Tax and discount are entered as percentages.</p></div><button id="closeProductDialog" type="button" class="grid size-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-panel-muted hover:text-ink" aria-label="Close product form"><Icon name="close" size={17} /></button></div>
+			<p id="productFormError" class="mb-4 hidden rounded-lg border border-danger/25 bg-danger-soft px-3 py-2 text-xs text-danger" role="alert" tabindex="-1"></p>
+			<div class="grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+				<div><label for="productId" class="mb-1.5 block text-[11px] font-medium text-muted">Product ID <span class="text-danger">*</span></label><input id="productId" name="id" required maxlength="80" autocomplete="off" class="field-control text-xs" placeholder="e.g. PROD-1042" /></div>
+				<div><label for="productSku" class="mb-1.5 block text-[11px] font-medium text-muted">SKU</label><input id="productSku" name="sku" maxlength="100" autocomplete="off" class="field-control text-xs" placeholder="e.g. WID-482" /></div>
+				<div><label for="productBarcode" class="mb-1.5 block text-[11px] font-medium text-muted">Barcode</label><input id="productBarcode" name="barcode" maxlength="100" autocomplete="off" class="field-control text-xs" placeholder="Optional barcode" /></div>
+				<div class="sm:col-span-2"><label for="productName" class="mb-1.5 block text-[11px] font-medium text-muted">Product name <span class="text-danger">*</span></label><input id="productName" name="name" required maxlength="200" autocomplete="off" class="field-control text-xs" placeholder="e.g. Wireless keyboard" /></div>
+				<div><label for="productStatus" class="mb-1.5 block text-[11px] font-medium text-muted">Status</label><select id="productStatus" name="status" class="field-control text-xs"><option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option></select></div>
+				<div><label for="productCategory" class="mb-1.5 block text-[11px] font-medium text-muted">Category</label><input id="productCategory" name="category" maxlength="100" autocomplete="off" class="field-control text-xs" placeholder="e.g. Electronics" /></div>
+				<div><label for="productSubcategory" class="mb-1.5 block text-[11px] font-medium text-muted">Subcategory</label><input id="productSubcategory" name="subcategory" maxlength="100" autocomplete="off" class="field-control text-xs" placeholder="Optional subcategory" /></div>
+				<div><label for="productUnit" class="mb-1.5 block text-[11px] font-medium text-muted">Unit of measure</label><select id="productUnit" name="unit" class="field-control text-xs"><option value="unit">Unit</option><option value="piece">Piece</option><option value="box">Box</option><option value="case">Case</option><option value="kg">Kilogram</option><option value="g">Gram</option><option value="l">Litre</option><option value="m">Metre</option></select></div>
+				<div><label for="productLocation" class="mb-1.5 block text-[11px] font-medium text-muted">Primary location</label><input id="productLocation" name="location" maxlength="100" autocomplete="off" class="field-control text-xs" placeholder="Main warehouse" /></div>
+				<div><label for="productSupplier" class="mb-1.5 block text-[11px] font-medium text-muted">Supplier</label><select id="productSupplier" name="supplier" class="field-control text-xs"><option value="">No supplier</option></select></div>
+				<div><label for="productReorder" class="mb-1.5 block text-[11px] font-medium text-muted">Reorder level</label><input id="productReorder" name="reorderLevel" type="number" inputmode="decimal" min="0" step="any" value="5" class="field-control text-xs" /></div>
+				<div id="initialQuantityWrap"><label for="productQuantity" class="mb-1.5 block text-[11px] font-medium text-muted">Opening quantity</label><input id="productQuantity" name="quantity" type="number" inputmode="decimal" min="0" step="any" value="0" class="field-control text-xs" /><span class="mt-1 block text-[10px] text-muted">For ongoing stock changes, use Stock Operations.</span></div>
+				<div><label for="productCost" class="mb-1.5 block text-[11px] font-medium text-muted">Purchase / cost price</label><input id="productCost" name="costPrice" type="number" inputmode="decimal" min="0" step="0.01" value="0" class="field-control text-xs" /></div>
+				<div><label for="productSelling" class="mb-1.5 block text-[11px] font-medium text-muted">Selling price</label><input id="productSelling" name="base" type="number" inputmode="decimal" min="0" step="0.01" value="0" class="field-control text-xs" /></div>
+				<div><label for="productTax" class="mb-1.5 block text-[11px] font-medium text-muted">Tax rate (%)</label><input id="productTax" name="tax" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0" class="field-control text-xs" /></div>
+				<div><label for="productDiscount" class="mb-1.5 block text-[11px] font-medium text-muted">Discount (%)</label><input id="productDiscount" name="discount" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0" class="field-control text-xs" /></div>
+				<div><label for="productVariant" class="mb-1.5 block text-[11px] font-medium text-muted">Variation</label><input id="productVariant" name="variant" maxlength="120" autocomplete="off" class="field-control text-xs" placeholder="e.g. Black / Large" /></div>
+				<div><label for="productBatch" class="mb-1.5 block text-[11px] font-medium text-muted">Batch / lot</label><input id="productBatch" name="batch" maxlength="100" autocomplete="off" class="field-control text-xs" placeholder="Optional batch code" /></div>
+				<div><label for="productExpiry" class="mb-1.5 block text-[11px] font-medium text-muted">Expiry date</label><input id="productExpiry" name="expiryDate" type="date" class="field-control text-xs" /></div>
+				<div class="sm:col-span-2 lg:col-span-3"><label for="productImage" class="mb-1.5 block text-[11px] font-medium text-muted">Image URL</label><input id="productImage" name="image" type="url" autocomplete="url" class="field-control text-xs" placeholder="https://example.com/product.jpg" /></div>
+				<div class="sm:col-span-2 lg:col-span-3"><label for="productDescription" class="mb-1.5 block text-[11px] font-medium text-muted">Description</label><textarea id="productDescription" name="description" maxlength="2000" class="field-control text-xs" placeholder="Product details, materials, or internal notes…"></textarea></div>
+			</div>
+			<div class="mt-6 flex flex-col-reverse justify-end gap-2 border-t border-line pt-4 sm:flex-row"><button id="cancelProductForm" type="button" class="h-10 rounded-lg border border-line bg-panel px-4 text-xs font-semibold text-ink hover:bg-panel-muted">Cancel</button><button id="saveProductButton" type="submit" class="h-10 rounded-lg bg-brand px-5 text-xs font-semibold text-white hover:bg-brand-strong">Save product</button></div>
+		</form>
+	</dialog>
+
+	<dialog id="importDialog" class="w-[min(820px,calc(100vw-1.5rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-line bg-panel p-0 text-ink shadow-popover">
+		<div class="p-5 sm:p-7"><div class="mb-5 flex items-start justify-between gap-4 border-b border-line pb-4"><div><p class="text-[10px] font-semibold uppercase tracking-[.15em] text-brand">Bulk import</p><h2 class="mt-1 text-xl font-semibold tracking-[-.03em]">Import products</h2><p class="mt-1 text-xs text-muted">Upload a CSV or Excel workbook. Review validation results before saving.</p></div><button id="closeImportDialog" type="button" class="grid size-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-panel-muted hover:text-ink" aria-label="Close import dialog"><Icon name="close" size={17} /></button></div>
+			<label for="importFile" class="mb-1.5 block text-[11px] font-medium text-muted">Product file</label><input id="importFile" type="file" accept=".csv,.xlsx,.xls" class="block w-full rounded-lg border border-line bg-panel-muted px-3 py-2 text-xs text-ink file:mr-3 file:rounded-md file:border-0 file:bg-panel file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-ink" />
+			<p class="mt-2 text-[10px] leading-4 text-muted">Required columns: Product ID and Name. Optional: SKU, barcode, category, quantity, unit, cost price, selling price, tax rate, discount, reorder level, supplier, location, status, variant, batch, expiry date.</p>
+			<div id="importSummary" class="mt-4 hidden rounded-lg bg-panel-muted px-3 py-2 text-xs text-muted" aria-live="polite"></div>
+			<div class="mt-3 max-h-72 overflow-auto rounded-lg border border-line"><table class="w-full min-w-[570px] text-left text-[11px]"><thead class="sticky top-0 bg-panel-muted text-[10px] uppercase tracking-[.08em] text-muted"><tr><th class="px-3 py-2">Row</th><th class="px-3 py-2">Product</th><th class="px-3 py-2">SKU</th><th class="px-3 py-2">Quantity</th><th class="px-3 py-2">Review</th></tr></thead><tbody id="importPreviewRows"><tr><td colspan="5" class="px-3 py-7 text-center text-muted">Choose a file to preview its rows.</td></tr></tbody></table></div>
+			<div class="mt-5 flex flex-col-reverse justify-end gap-2 border-t border-line pt-4 sm:flex-row"><button id="cancelImportButton" type="button" class="h-10 rounded-lg border border-line bg-panel px-4 text-xs font-semibold text-ink hover:bg-panel-muted">Cancel</button><button id="confirmImportButton" type="button" disabled class="h-10 rounded-lg bg-brand px-5 text-xs font-semibold text-white hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-40">Import valid products</button></div>
+		</div>
+	</dialog>
+
+	<script>
+		import { initInventory } from '../scripts/inventory.js';
+		void initInventory();
+	</script>
+</Layout>

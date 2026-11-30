@@ -1,0 +1,13 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+<PublicLayout title="Terms of Service" description="This INVORA legal page is an unpublished draft.">
+  <section class="bg-panel px-5 py-14 sm:px-8 sm:py-20"><div class="mx-auto max-w-4xl"><p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.14em] text-warning"><Icon name="alert" size={14} />Unpublished legal draft</p><h1 class="mt-4 text-4xl font-semibold tracking-[-.05em] text-ink sm:text-5xl">Terms of Service</h1><p class="mt-5 max-w-2xl text-base leading-7 text-muted">This page is a draft and is not a finalized policy or legal agreement.</p></div></section>
+  <section class="bg-canvas px-5 py-12 sm:px-8 sm:py-16"><article class="mx-auto max-w-4xl rounded-2xl border border-line bg-panel p-6 sm:p-9">
+    <div class="rounded-xl border border-warning/30 bg-warning-soft p-4 text-sm font-semibold text-ink">Draft — do not rely on this page as the final INVORA terms of service.</div>
+    <p class="mt-6 text-base leading-7 text-muted">This placeholder does not define the terms, limitations, warranties, payment obligations or other contractual conditions for using INVORA.</p>
+    <p class="mt-5 text-sm leading-6 text-subtle">The INVORA team has not supplied the company’s legal name, jurisdiction, finalized policy details or legal contact information. Those details must be added and reviewed before this draft is published as a final document.</p>
+    <a href="/contact/direct/" class="mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong">Contact INVORA <Icon name="arrow" size={15} /></a>
+  </article></section>
+</PublicLayout>

@@ -1,0 +1,66 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+<PublicLayout title="About INVORA" description="Learn what INVORA does, who it is designed for, and what is included in the current web release.">
+  <section class="relative isolate overflow-hidden border-b border-line bg-panel px-5 py-16 sm:px-8 sm:py-24">
+    <div aria-hidden="true" class="absolute -right-32 -top-48 -z-10 size-[34rem] rounded-full bg-brand/12 blur-[100px]"></div>
+    <div class="mx-auto max-w-7xl">
+      <p class="text-xs font-semibold uppercase tracking-[.15em] text-brand-strong">About INVORA</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-.05em] text-ink sm:text-5xl lg:text-6xl">Inventory work deserves a clear place to happen.</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-muted">INVORA is an inventory and business operations workspace for keeping product records, stock activity, orders, suppliers and reports together.</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="/signup/" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong">Create a free workspace <Icon name="arrow" size={15} /></a>
+        <a href="/#platform" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-canvas px-4 text-sm font-semibold text-ink hover:bg-panel-muted">Explore the platform</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+    <div class="grid gap-12 lg:grid-cols-[.72fr_1.28fr]">
+      <aside class="lg:sticky lg:top-28 lg:self-start">
+        <p class="text-xs font-semibold uppercase tracking-[.15em] text-brand-strong">What we’re building</p>
+        <h2 class="mt-3 text-2xl font-semibold tracking-[-.035em] text-ink sm:text-3xl">A practical workspace for the everyday work behind inventory.</h2>
+        <p class="mt-4 text-sm leading-6 text-muted">Here’s what INVORA is, what the current web version includes, and where its boundaries are today.</p>
+      </aside>
+      <div class="space-y-4">
+        <article class="rounded-2xl border border-line bg-panel p-6 sm:p-7">
+          <div class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="box" size={19} /></span><div><p class="text-xs font-semibold uppercase tracking-wide text-brand-strong">01 · Who we are</p><h3 class="mt-1 text-lg font-semibold text-ink">An inventory software project, built around clarity.</h3><p class="mt-3 text-sm leading-6 text-muted">INVORA brings product records, stock changes, sales and purchase orders, supplier information and reports into a single web workspace. This page describes the product as it exists today; it does not imply a larger company history or customer base.</p></div></div>
+        </article>
+        <article class="rounded-2xl border border-line bg-panel p-6 sm:p-7">
+          <div class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="search" size={19} /></span><div><p class="text-xs font-semibold uppercase tracking-wide text-brand-strong">02 · The problem</p><h3 class="mt-1 text-lg font-semibold text-ink">Inventory information gets harder to use when it is scattered.</h3><p class="mt-3 text-sm leading-6 text-muted">A team may need to look across product lists, notes, supplier details and stock updates to answer simple questions. INVORA groups these records so they can be reviewed in context.</p></div></div>
+        </article>
+        <article class="rounded-2xl border border-line bg-panel p-6 sm:p-7">
+          <div class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-positive-soft text-positive"><Icon name="chart" size={19} /></span><div><p class="text-xs font-semibold uppercase tracking-wide text-brand-strong">03 · Our purpose</p><h3 class="mt-1 text-lg font-semibold text-ink">Make the next useful action easier to see.</h3><p class="mt-3 text-sm leading-6 text-muted">The product focuses on practical workflows: maintaining a catalog, recording quantity changes, watching reorder points, keeping order and supplier records, and reviewing reports.</p></div></div>
+        </article>
+        <article class="rounded-2xl border border-line bg-panel p-6 sm:p-7">
+          <div class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="grid" size={19} /></span><div><p class="text-xs font-semibold uppercase tracking-wide text-brand-strong">04 · The product</p><h3 class="mt-1 text-lg font-semibold text-ink">One workspace with connected inventory tools.</h3><p class="mt-3 text-sm leading-6 text-muted">The current web app includes product and inventory management, stock operations and movement history, sales and purchase orders, supplier records, reports, workspace preferences, and a Gemini assistant that can be enabled with your own key.</p><a href="/#platform" class="mt-3 inline-flex text-sm font-semibold text-brand-strong hover:underline">See current features →</a></div></div>
+        </article>
+        <article class="rounded-2xl border border-line bg-panel p-6 sm:p-7">
+          <div class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-warning-soft text-warning"><Icon name="users" size={19} /></span><div><p class="text-xs font-semibold uppercase tracking-wide text-brand-strong">05 · Who it’s for</p><h3 class="mt-1 text-lg font-semibold text-ink">Teams that need a reliable view of product movement.</h3><p class="mt-3 text-sm leading-6 text-muted">INVORA is intended for small businesses, sellers and operations teams that manage product stock and related orders. Whether it fits a specific workflow depends on the features that team needs.</p></div></div>
+        </article>
+        <article class="rounded-2xl border border-line bg-panel p-6 sm:p-7">
+          <div class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="settings" size={19} /></span><div><p class="text-xs font-semibold uppercase tracking-wide text-brand-strong">06 · How we work</p><h3 class="mt-1 text-lg font-semibold text-ink">Keep workflows focused and data understandable.</h3><p class="mt-3 text-sm leading-6 text-muted">The interface is organized around recognizable inventory tasks. Workspace settings include currency, appearance and data backup. Import and export tools help move inventory data in common formats.</p></div></div>
+        </article>
+        <article class="rounded-2xl border border-line bg-panel p-6 sm:p-7">
+          <div class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-positive-soft text-positive"><Icon name="check" size={19} /></span><div><p class="text-xs font-semibold uppercase tracking-wide text-brand-strong">07 · What’s available now</p><h3 class="mt-1 text-lg font-semibold text-ink">The web release is usable today, with clearly stated limits.</h3><p class="mt-3 text-sm leading-6 text-muted">Free access is available. Paid plans have not been launched. Invoice and receipt creation is not included in the current web release, and the product should not be treated as offering those workflows yet.</p><a href="/pricing/" class="mt-3 inline-flex text-sm font-semibold text-brand-strong hover:underline">View access and pricing status →</a></div></div>
+        </article>
+        <article class="rounded-2xl border border-line bg-panel p-6 sm:p-7">
+          <div class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="card" size={19} /></span><div><p class="text-xs font-semibold uppercase tracking-wide text-brand-strong">08 · Your data</p><h3 class="mt-1 text-lg font-semibold text-ink">Understand where information is stored and sent.</h3><p class="mt-3 text-sm leading-6 text-muted">Account and workspace data is handled by the services configured for the web deployment. When you enable Gemini, prompts and relevant workspace context are sent to Google. Review the in-product notices and published privacy terms before entering sensitive information; the legal pages are currently drafts.</p><div class="mt-3 flex gap-4 text-sm font-semibold"><a href="/privacy/" class="text-brand-strong hover:underline">Privacy draft</a><a href="/support/" class="text-brand-strong hover:underline">Ask support</a></div></div></div>
+        </article>
+        <article class="rounded-2xl border border-line bg-panel p-6 sm:p-7">
+          <div class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="sparkles" size={19} /></span><div><p class="text-xs font-semibold uppercase tracking-wide text-brand-strong">09 · AI, by choice</p><h3 class="mt-1 text-lg font-semibold text-ink">The Gemini assistant is optional and uses your own key.</h3><p class="mt-3 text-sm leading-6 text-muted">A business connects its own Gemini API key in settings. Google controls its service terms, model availability and quotas. You can remove the saved key from the workspace settings.</p><a href="/assistant/" class="mt-3 inline-flex text-sm font-semibold text-brand-strong hover:underline">Learn about the assistant →</a></div></div>
+        </article>
+        <article class="rounded-2xl border border-line bg-panel p-6 sm:p-7">
+          <div class="flex gap-4"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-warning-soft text-warning"><Icon name="calendar" size={19} /></span><div><p class="text-xs font-semibold uppercase tracking-wide text-brand-strong">10 · What comes next</p><h3 class="mt-1 text-lg font-semibold text-ink">The product will be described by what is actually ready.</h3><p class="mt-3 text-sm leading-6 text-muted">INVORA is being prepared as a web-first product. We’ll keep the public feature information aligned with the deployed app and avoid listing unshipped capabilities as available.</p><a href="/contact/" class="mt-3 inline-flex text-sm font-semibold text-brand-strong hover:underline">Send product feedback →</a></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="bg-brand-soft px-5 py-14 sm:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div><p class="text-xs font-semibold uppercase tracking-[.15em] text-brand-strong">Run Your Business with Clarity.</p><h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink">Start with your inventory workspace.</h2><p class="mt-2 text-sm text-muted">Free access is available while paid plans are being prepared.</p></div>
+      <a href="/signup/" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong">Get Started <Icon name="arrow" size={15} /></a>
+    </div>
+  </section>
+</PublicLayout>
