@@ -194,6 +194,25 @@ function renderDashboard(store) {
 	set('metricAttention', number(low + empty));
 	for (const id of ['metricProducts', 'metricUnits', 'metricValue', 'metricAttention']) document.getElementById(id)?.classList.add('metric-ready');
 	set('metricAttentionHint', `${number(low)} low stock · ${number(empty)} out of stock`);
+	const setup = document.getElementById('dashboardSetup');
+	if (setup) {
+		const activeProducts = products.filter((product) => product.status === 'active');
+		const steps = {
+			product: activeProducts.length > 0,
+			reorder: activeProducts.length > 0 && activeProducts.every((product) => product.reorderLevel !== null && product.reorderLevel !== undefined && String(product.reorderLevel).trim() !== '' && Number.isFinite(Number(product.reorderLevel)) && Number(product.reorderLevel) >= 0),
+			movement: movements.length > 0,
+			order: store.orders.length + store.purchaseOrders.length > 0,
+		};
+		setup.querySelectorAll('[data-setup-step]').forEach((item) => {
+			const complete = steps[item.dataset.setupStep];
+			const mark = item.querySelector('[data-setup-mark]');
+			if (!complete || !mark) return;
+			mark.textContent = '✓';
+			mark.className = 'grid size-5 shrink-0 place-items-center rounded-full bg-positive-soft text-[10px] font-bold text-positive';
+			item.querySelector('a')?.setAttribute('aria-label', `${item.textContent.trim()}, complete`);
+		});
+		setup.classList.toggle('hidden', Object.values(steps).every(Boolean));
+	}
 	const attentionIcon = document.getElementById('attentionIcon');
 	if (attentionIcon && low + empty === 0) attentionIcon.className = 'grid size-9 place-items-center rounded-lg bg-positive-soft text-positive';
 	renderCategories(document.getElementById('categoryBreakdown'), products);

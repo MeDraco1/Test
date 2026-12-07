@@ -62,6 +62,7 @@ async function loadStoreOnce() {
 		purchaseOrders: Array.isArray(state.purchaseOrders) ? state.purchaseOrders : [],
 		movements: Array.isArray(state.movements) ? state.movements : [],
 		suppliers: Array.isArray(state.suppliers) ? state.suppliers : [],
+		financeTransactions: Array.isArray(state.financeTransactions) ? state.financeTransactions : [],
 	};
 }
 

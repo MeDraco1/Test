@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout title="Finances" page="finance" description="Track recorded cash and bank activity with an auditable transaction ledger.">
+	<div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+		<div><p class="mb-2 text-[10px] font-semibold uppercase tracking-[.16em] text-brand">Business records</p><h1 class="text-[26px] font-semibold tracking-[-.045em] text-ink sm:text-[30px]">Finances</h1><p class="mt-1.5 text-[13px] text-muted">Cash and bank balances from transactions recorded in this workspace.</p></div>
+		<button id="addFinanceTransaction" type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand px-4 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-brand-strong"><Icon name="plus" size={15} />Record transaction</button>
+	</div>
+
+	<section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Current balances">
+		<article class="rounded-xl border border-line bg-panel p-4 shadow-card"><p class="text-[11px] font-medium text-muted">Available balance</p><strong id="financeAvailable" class="mt-2 block text-xl font-semibold tracking-tight text-ink">—</strong><p class="mt-1 text-[10px] text-muted">Cash plus bank, from recorded entries</p></article>
+		<article class="rounded-xl border border-line bg-panel p-4 shadow-card"><p class="text-[11px] font-medium text-muted">Cash in hand</p><strong id="financeCash" class="mt-2 block text-xl font-semibold tracking-tight text-ink">—</strong><p class="mt-1 text-[10px] text-muted">Recorded cash account balance</p></article>
+		<article class="rounded-xl border border-line bg-panel p-4 shadow-card"><p class="text-[11px] font-medium text-muted">Bank balance</p><strong id="financeBank" class="mt-2 block text-xl font-semibold tracking-tight text-ink">—</strong><p class="mt-1 text-[10px] text-muted">Recorded bank account balance</p></article>
+		<article class="rounded-xl border border-line bg-panel p-4 shadow-card"><p class="text-[11px] font-medium text-muted">Outstanding payments</p><strong class="mt-2 block text-base font-semibold text-muted">Not tracked</strong><p class="mt-1 text-[10px] text-muted">Order payment status is not recorded yet.</p></article>
+	</section>
+
+	<section class="mt-4 rounded-xl border border-line bg-panel p-4 shadow-card sm:p-5" aria-labelledby="financePeriodHeading">
+		<div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+			<div><h2 id="financePeriodHeading" class="text-sm font-semibold text-ink">Cash flow</h2><p class="mt-1 text-[11px] text-muted">Inflow and outflow use transactions dated in the selected period.</p></div>
+			<div class="grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end"><div><label for="financeStartDate" class="mb-1 block text-[10px] font-medium text-muted">From</label><input id="financeStartDate" type="date" class="field-control !h-9 !min-h-9 text-[11px]" /></div><div><label for="financeEndDate" class="mb-1 block text-[10px] font-medium text-muted">To</label><input id="financeEndDate" type="date" class="field-control !h-9 !min-h-9 text-[11px]" /></div><button id="financeResetDates" type="button" class="h-9 rounded-lg border border-line px-3 text-[10px] font-semibold text-muted hover:bg-panel-muted">Last 30 days</button></div>
+		</div>
+		<div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+			<article class="rounded-lg bg-panel-muted px-3.5 py-3"><p class="text-[10px] text-muted">Money received</p><strong id="financeReceived" class="mt-1 block text-base font-semibold text-positive">—</strong></article>
+			<article class="rounded-lg bg-panel-muted px-3.5 py-3"><p class="text-[10px] text-muted">Money paid</p><strong id="financePaid" class="mt-1 block text-base font-semibold text-ink">—</strong></article>
+			<article class="rounded-lg bg-panel-muted px-3.5 py-3"><p class="text-[10px] text-muted">Net cash flow</p><strong id="financeNet" class="mt-1 block text-base font-semibold text-ink">—</strong></article>
+			<article class="rounded-lg bg-panel-muted px-3.5 py-3"><p class="text-[10px] text-muted">Opening balance</p><strong id="financeOpening" class="mt-1 block text-base font-semibold text-ink">—</strong></article>
+			<article class="rounded-lg bg-panel-muted px-3.5 py-3"><p class="text-[10px] text-muted">Closing balance</p><strong id="financeClosing" class="mt-1 block text-base font-semibold text-ink">—</strong></article>
+		</div>
+	</section>
+
+	<section class="mt-4 rounded-xl border border-line bg-panel shadow-card" aria-labelledby="financeLedgerHeading">
+		<div class="flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-4 sm:px-5"><div><h2 id="financeLedgerHeading" class="text-sm font-semibold text-ink">Transaction history</h2><p class="mt-1 text-[11px] text-muted">Recorded entries are kept as an audit trail and cannot be edited or removed.</p></div><span id="financeTransactionCount" class="rounded-full bg-panel-muted px-2.5 py-1 text-[10px] font-semibold text-muted">0</span></div>
+		<div class="overflow-x-auto"><table class="w-full min-w-[720px] text-left text-xs"><thead class="bg-panel-muted text-[10px] font-semibold uppercase tracking-[.08em] text-muted"><tr><th class="px-4 py-3">Date</th><th class="px-4 py-3">Description</th><th class="px-4 py-3">Category</th><th class="px-4 py-3">Account</th><th class="px-4 py-3">Type</th><th class="px-4 py-3 text-right">Amount</th></tr></thead><tbody id="financeRows" class="divide-y divide-line"><tr><td colspan="6" class="px-4 py-12 text-center text-xs text-muted">Loading transactions…</td></tr></tbody></table></div>
+	</section>
+	<p class="mt-3 text-[10px] leading-4 text-muted">Opening balances start at zero. Add a balance adjustment to record an existing cash or bank balance. Inventory value, sales revenue, profit, and unpaid order totals are separate figures and are not included here.</p>
+
+	<dialog id="financeTransactionDialog" class="w-[min(560px,calc(100vw-1.5rem))] rounded-2xl border border-line bg-panel p-0 text-ink shadow-popover">
+		<form id="financeTransactionForm" class="p-5 sm:p-6">
+			<div class="mb-5 flex items-start justify-between gap-4 border-b border-line pb-4"><div><p class="text-[10px] font-semibold uppercase tracking-[.15em] text-brand">Finance ledger</p><h2 class="mt-1 text-lg font-semibold tracking-tight">Record transaction</h2><p class="mt-1 text-[11px] text-muted">Entries are saved to this workspace and kept in the audit trail.</p></div><button id="closeFinanceDialog" type="button" class="grid size-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-panel-muted" aria-label="Close dialog"><Icon name="close" size={16} /></button></div>
+			<div class="grid gap-3 sm:grid-cols-2">
+				<div><label for="financeType" class="mb-1.5 block text-[11px] font-medium text-muted">Transaction</label><select id="financeType" class="field-control text-xs"><option value="received">Money received</option><option value="paid">Money paid</option><option value="adjustment">Balance adjustment</option></select></div>
+				<div><label for="financeAccount" class="mb-1.5 block text-[11px] font-medium text-muted">Account</label><select id="financeAccount" class="field-control text-xs"><option value="cash">Cash in hand</option><option value="bank">Bank</option></select></div>
+				<div id="financeAdjustmentWrap" class="hidden"><label for="financeAdjustmentDirection" class="mb-1.5 block text-[11px] font-medium text-muted">Adjustment effect</label><select id="financeAdjustmentDirection" class="field-control text-xs"><option value="increase">Increase balance</option><option value="decrease">Decrease balance</option></select></div>
+				<div><label for="financeAmount" class="mb-1.5 block text-[11px] font-medium text-muted">Amount</label><input id="financeAmount" type="number" min="0.01" max="1000000000" step="0.01" required class="field-control text-xs" placeholder="0.00" /></div>
+				<div><label for="financeCategory" class="mb-1.5 block text-[11px] font-medium text-muted">Category</label><select id="financeCategory" class="field-control text-xs"><option value="sales">Sales</option><option value="purchase">Purchase</option><option value="operating">Operating expense</option><option value="owner">Owner contribution / draw</option><option value="other">Other</option><option value="adjustment">Opening balance / correction</option></select></div>
+				<div><label for="financeDate" class="mb-1.5 block text-[11px] font-medium text-muted">Transaction date</label><input id="financeDate" type="date" required class="field-control text-xs" /></div>
+				<div class="sm:col-span-2"><label for="financeNote" class="mb-1.5 block text-[11px] font-medium text-muted">Description <span class="font-normal text-subtle">· optional</span></label><input id="financeNote" type="text" maxlength="300" class="field-control text-xs" placeholder="Add a short note" /></div>
+			</div>
+			<p id="financeFormError" class="mt-3 hidden rounded-lg border border-danger/25 bg-danger-soft px-3 py-2 text-[11px] text-danger" role="alert"></p>
+			<div class="mt-5 flex flex-col-reverse justify-end gap-2 border-t border-line pt-4 sm:flex-row"><button id="cancelFinanceDialog" type="button" class="h-10 rounded-lg border border-line px-4 text-xs font-semibold text-ink hover:bg-panel-muted">Cancel</button><button id="saveFinanceTransaction" type="submit" class="h-10 rounded-lg bg-brand px-5 text-xs font-semibold text-white hover:bg-brand-strong">Save transaction</button></div>
+		</form>
+	</dialog>
+
+	<script>
+		import { initFinances } from '../scripts/finances.js';
+		void initFinances();
+	</script>
+</Layout>

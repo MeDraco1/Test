@@ -29,7 +29,7 @@ function applyTheme(preference) {
   const root = document.documentElement;
   root.dataset.theme = resolved;
   root.dataset.themePreference = preference;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#101027' : '#f7f7fc');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#152019' : '#f1f4f0');
   const button = document.getElementById('themeToggle');
   const next = preferences[(preferences.indexOf(preference) + 1) % preferences.length];
   const label = `Appearance: ${preference}. Activate to use ${next} theme.`;

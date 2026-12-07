@@ -21,6 +21,18 @@ import Icon from '../components/Icon.astro';
 		</div>
 	</div>
 
+	<section id="dashboardSetup" class="mb-4 hidden overflow-hidden rounded-xl border border-brand/20 bg-brand-soft shadow-card" aria-labelledby="setupHeading" aria-live="polite">
+		<div class="grid gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:items-center">
+			<div><p class="text-[10px] font-semibold uppercase tracking-[.14em] text-brand-strong">A good place to start</p><h2 id="setupHeading" class="mt-1 text-base font-semibold tracking-tight text-ink">Set up your inventory</h2><p class="mt-1 text-xs leading-5 text-muted">A few first steps make the overview and alerts more useful.</p></div>
+			<ol class="grid gap-2 sm:grid-cols-2" aria-label="Getting started">
+				<li data-setup-step="product"><a href="/inventory/?new=1" class="flex min-h-11 items-center gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-xs font-medium text-ink hover:border-brand/40"><span data-setup-mark class="grid size-5 shrink-0 place-items-center rounded-full bg-brand-soft text-[10px] font-bold text-brand-strong" aria-hidden="true">1</span>Add your first product</a></li>
+				<li data-setup-step="reorder"><a href="/inventory/" class="flex min-h-11 items-center gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-xs font-medium text-ink hover:border-brand/40"><span data-setup-mark class="grid size-5 shrink-0 place-items-center rounded-full bg-brand-soft text-[10px] font-bold text-brand-strong" aria-hidden="true">2</span>Review reorder levels</a></li>
+				<li data-setup-step="movement"><a href="/operations/" class="flex min-h-11 items-center gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-xs font-medium text-ink hover:border-brand/40"><span data-setup-mark class="grid size-5 shrink-0 place-items-center rounded-full bg-brand-soft text-[10px] font-bold text-brand-strong" aria-hidden="true">3</span>Record a stock change</a></li>
+				<li data-setup-step="order"><a href="/orders/" class="flex min-h-11 items-center gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-xs font-medium text-ink hover:border-brand/40"><span data-setup-mark class="grid size-5 shrink-0 place-items-center rounded-full bg-brand-soft text-[10px] font-bold text-brand-strong" aria-hidden="true">4</span>Create your first order</a></li>
+			</ol>
+		</div>
+	</section>
+
 	<section data-motion-stagger class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Inventory summary">
 		<article class="rounded-xl border border-line bg-panel p-4 shadow-card sm:p-5">
 			<div class="flex items-center justify-between gap-3"><span class="text-xs font-medium text-muted">Active products</span><span class="grid size-9 place-items-center rounded-lg bg-brand-soft text-brand"><Icon name="stock" size={18} /></span></div>

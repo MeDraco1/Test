@@ -2,15 +2,15 @@
 import PublicLayout from '../../layouts/PublicLayout.astro';
 ---
 <PublicLayout title="Direct Contact" description="Send INVORA a message about support, product information, partnerships or your business.">
-  <section class="bg-[#101027] px-5 py-14 text-white sm:px-8 sm:py-16">
+  <section class="bg-[#232824] px-5 py-14 text-white sm:px-8 sm:py-16">
     <div class="mx-auto max-w-5xl">
-      <p class="text-xs font-semibold uppercase tracking-[.14em] text-[#b4a2ff]">Contact INVORA</p>
+      <p class="text-xs font-semibold uppercase tracking-[.14em] text-[#c6bcff]">Contact INVORA</p>
       <h1 class="mt-4 text-4xl font-semibold tracking-[-.05em] sm:text-5xl">Let's Talk About Your Business.</h1>
-      <p class="mt-5 max-w-3xl text-base leading-7 text-[#c0bdd4]">Have a question, need assistance or interested in INVORA? Send us a message and our team will get back to you.</p>
+      <p class="mt-5 max-w-3xl text-base leading-7 text-[#c0c9c2]">Have a question, need assistance or interested in INVORA? Send us a message and our team will get back to you.</p>
     </div>
   </section>
   <section class="bg-canvas px-5 py-12 sm:px-8 sm:py-16">
-    <div class="mx-auto max-w-5xl rounded-2xl border border-line bg-panel p-6 shadow-[0_18px_60px_-40px_rgba(16,16,39,.35)] sm:p-9">
+    <div class="mx-auto max-w-5xl rounded-lg border border-line bg-panel p-6 shadow-card sm:p-9">
       <div id="contactSuccess" class="mb-6 hidden rounded-xl border border-positive/30 bg-positive-soft p-4 text-sm text-positive" role="status" aria-live="polite"></div>
       <div id="contactFeedback" class="mb-6 hidden rounded-xl border border-danger/30 bg-danger-soft p-4 text-sm text-danger" role="alert"></div>
       <form id="contactForm" action="/api/contact/" method="post" class="grid gap-5 sm:grid-cols-2" aria-describedby="contactPrivacyNote">

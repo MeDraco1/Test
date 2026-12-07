@@ -369,6 +369,19 @@ function buildImportRows(matrix) {
 	});
 }
 
+function jsonToImportMatrix(data) {
+	const records = Array.isArray(data) ? data : Array.isArray(data?.products) ? data.products : null;
+	if (!records) throw new Error('JSON must contain an array of product records, either at the root or under "products".');
+	if (!records.length) throw new Error('The JSON file does not contain any product records.');
+	if (records.some((record) => !record || typeof record !== 'object' || Array.isArray(record))) throw new Error('Each JSON product must be an object with named fields.');
+	const keys = [...new Set(records.flatMap((record) => Object.keys(record)))];
+	const headers = keys.map((key) => key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').trim());
+	return [headers, ...records.map((record) => keys.map((key) => {
+		const value = record[key];
+		return value === null || value === undefined ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+	}))];
+}
+
 function renderImportPreview(rows) {
 	pendingImport = rows.filter((row) => row.errors.length === 0).map((row) => row.product);
 	const preview = rows.slice(0, 100);
@@ -389,7 +402,9 @@ async function readImportFile(file) {
 	$id('importPreviewRows').innerHTML = '<tr><td colspan="5" class="px-3 py-7 text-center text-muted">Reading file…</td></tr>';
 	try {
 		let matrix;
-		if (/\.xlsx?$/i.test(file.name)) {
+		if (/\.json$/i.test(file.name)) {
+			matrix = jsonToImportMatrix(JSON.parse(await file.text()));
+		} else if (/\.xlsx?$/i.test(file.name)) {
 			const XLSX = await import('xlsx');
 			const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
 			const sheetName = workbook.SheetNames[0];

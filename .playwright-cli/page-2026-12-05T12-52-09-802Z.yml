@@ -1,0 +1,274 @@
+- generic [active] [ref=f11e1]:
+  - link "Skip to content" [ref=f11e2] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f11e3]:
+    - banner [ref=f11e4]:
+      - navigation "Main navigation" [ref=f11e5]:
+        - group [ref=f11e7]:
+          - generic "Open site navigation" [ref=f11e8] [cursor=pointer]
+        - link "INVORA home" [ref=f11e11] [cursor=pointer]:
+          - /url: /
+          - img "INVORA" [ref=f11e12]
+        - generic [ref=f11e13]:
+          - 'button "Appearance: light. Activate to use dark theme." [ref=f11e14]'
+          - link "Get Started" [ref=f11e18] [cursor=pointer]:
+            - /url: /signup/
+    - main [ref=f11e22]:
+      - generic [ref=f11e23]:
+        - img "Products, stock changes, and reports connected in one INVORA workspace." [ref=f11e24]:
+          - img [aria-hidden] [ref=f11e25]:
+            - generic [ref=f11e27]: ITEMSProducts
+            - generic [ref=f11e32]: INVORAStock flow
+            - generic [ref=f11e37]: REPORTSOverview
+        - generic [ref=f11e44]:
+          - generic [ref=f11e45]:
+            - paragraph [ref=f11e46]: INVORA / BUSINESS MANAGEMENT
+            - paragraph [ref=f11e47]: Manage inventory, sales, purchases and business information from one organized platform.
+            - link "Explore the platform" [ref=f11e48] [cursor=pointer]:
+              - /url: "#platform"
+              - text: Explore the platform
+              - generic [aria-hidden] [ref=f11e49]: ↓
+          - heading "Run Your Business with Clarity." [level=1] [ref=f11e51]:
+            - text: Run Your Business
+            - generic [ref=f11e52]: with Clarity.
+        - generic [ref=f11e54]:
+          - paragraph [ref=f11e55]: One workspace for
+          - link "Products & inventory" [ref=f11e56] [cursor=pointer]:
+            - /url: /inventory/
+            - text: Products & inventory ↗
+          - link "Stock operations" [ref=f11e57] [cursor=pointer]:
+            - /url: /operations/
+            - text: Stock operations ↗
+          - link "Sales & purchases" [ref=f11e58] [cursor=pointer]:
+            - /url: /orders/
+            - text: Sales & purchases ↗
+          - link "Reports & insights" [ref=f11e59] [cursor=pointer]:
+            - /url: /reports/
+            - text: Reports & insights ↗
+      - generic [ref=f11e60]:
+        - generic [ref=f11e61]:
+          - generic [ref=f11e62]:
+            - paragraph [ref=f11e63]: 01 / A CONNECTED WORKSPACE
+            - heading "Make the moving parts easier to see." [level=2] [ref=f11e64]
+          - generic [ref=f11e65]:
+            - paragraph [ref=f11e66]: Products, stock changes, orders and supplier records belong to the same business story. INVORA brings those everyday records together, so you can move between the detail and the wider picture.
+            - link "Create a free workspace" [ref=f11e67] [cursor=pointer]:
+              - /url: /signup/
+              - text: Create a free workspace
+              - generic [aria-hidden] [ref=f11e68]: ↗
+        - generic [ref=f11e70]:
+          - link "A / CATALOG Products" [ref=f11e71] [cursor=pointer]:
+            - /url: /inventory/
+            - generic [ref=f11e72]: A / CATALOG
+            - generic [ref=f11e73]: Products
+            - generic [aria-hidden] [ref=f11e74]: ↗
+          - link "B / ACTIVITY Stock movements" [ref=f11e75] [cursor=pointer]:
+            - /url: /operations/
+            - generic [ref=f11e76]: B / ACTIVITY
+            - generic [ref=f11e77]: Stock movements
+            - generic [aria-hidden] [ref=f11e78]: ↗
+          - link "C / ORDERS Sales & purchases" [ref=f11e79] [cursor=pointer]:
+            - /url: /orders/
+            - generic [ref=f11e80]: C / ORDERS
+            - generic [ref=f11e81]: Sales & purchases
+            - generic [aria-hidden] [ref=f11e82]: ↗
+      - generic [ref=f11e84]:
+        - generic [ref=f11e85]:
+          - paragraph [ref=f11e86]: 02 / INVENTORY & PRODUCT MANAGEMENT
+          - heading "Start with a well-kept product record." [level=2] [ref=f11e87]
+          - paragraph [ref=f11e88]: Keep product details, categories, costs, quantities and reorder levels in one searchable catalogue. Review stock history when you need to understand what changed.
+          - link "Explore inventory" [ref=f11e89] [cursor=pointer]:
+            - /url: /inventory/
+            - text: Explore inventory
+            - generic [aria-hidden] [ref=f11e90]: ↗
+        - generic "Illustrative product record" [ref=f11e91]:
+          - generic [ref=f11e92]:
+            - generic [ref=f11e93]:
+              - paragraph [ref=f11e94]: WORKSPACE / PRODUCT RECORD
+              - heading "A considered catalogue." [level=3] [ref=f11e95]
+            - generic [ref=f11e96]: INVORA
+          - generic [ref=f11e97]:
+            - generic [ref=f11e98]:
+              - term [ref=f11e99]: Product details
+              - definition [ref=f11e100]: Names, categories & descriptions
+            - generic [ref=f11e101]:
+              - term [ref=f11e102]: Stock levels
+              - definition [ref=f11e103]: Quantity on hand & reorder points
+            - generic [ref=f11e104]:
+              - term [ref=f11e105]: Movement history
+              - definition [ref=f11e106]: Recorded receipts, issues & adjustments
+            - generic [ref=f11e107]:
+              - term [ref=f11e108]: Portable records
+              - definition [ref=f11e109]: Import & export inventory data
+          - paragraph [ref=f11e110]: Illustrative interface · no business data shown
+      - generic [ref=f11e112]:
+        - generic [ref=f11e113]:
+          - generic [ref=f11e114]:
+            - paragraph [ref=f11e115]: 03 / BUSINESS WORKFLOWS
+            - heading "From order to overview." [level=2] [ref=f11e116]
+          - paragraph [ref=f11e117]: Follow sales and purchase orders alongside the products and suppliers they involve. Then use the reports built from your workspace records to review activity in context.
+        - generic [ref=f11e118]:
+          - link [ref=f11e119] [cursor=pointer]:
+            - /url: /orders/
+            - text: 01 — RECORD THE WORK
+            - heading "Sales & purchases" [level=3] [ref=f11e120]
+            - paragraph [ref=f11e121]: Track sales orders, purchase orders and supplier records in the same workspace as your inventory.
+            - generic [ref=f11e122]:
+              - text: View order workflows
+              - generic [aria-hidden] [ref=f11e123]: ↗
+          - link [ref=f11e124] [cursor=pointer]:
+            - /url: /reports/
+            - text: 02 — REVIEW THE PATTERN
+            - heading "Reports & analytics" [level=3] [ref=f11e125]
+            - paragraph [ref=f11e126]: Explore inventory value and movement, order performance, supplier purchases and category summaries.
+            - generic [ref=f11e127]:
+              - text: Explore reports
+              - generic [aria-hidden] [ref=f11e128]: ↗
+      - generic [ref=f11e130]:
+        - generic [ref=f11e131]:
+          - paragraph [ref=f11e132]: 04 / A NOTE ON INVOICES
+          - heading "Some parts of the work are still ahead." [level=2] [ref=f11e133]
+          - paragraph [ref=f11e134]: Invoice and receipt creation is not available in the current INVORA web release. We’ll describe it here when it’s ready; for now, the platform focuses on inventory, orders, suppliers and reports.
+        - generic [ref=f11e135]:
+          - paragraph [ref=f11e136]: CURRENT WEB RELEASE
+          - list [ref=f11e137]:
+            - listitem [ref=f11e138]:
+              - generic [ref=f11e139]: Products, stock & movements
+              - generic [ref=f11e140]: Available
+            - listitem [ref=f11e141]:
+              - generic [ref=f11e142]: Sales & purchase orders
+              - generic [ref=f11e143]: Available
+            - listitem [ref=f11e144]:
+              - generic [ref=f11e145]: Invoice & receipt creation
+              - generic [ref=f11e146]: Not available yet
+      - generic [ref=f11e148]:
+        - generic [ref=f11e149]:
+          - paragraph [ref=f11e150]: OPTIONAL GEMINI ASSISTANT
+          - generic [ref=f11e151]:
+            - paragraph [ref=f11e152]: Ask a question of the records you already keep.
+            - paragraph [ref=f11e153]: Connect your own Gemini API key to use the assistant with workspace information.
+          - paragraph [ref=f11e154]: YOUR KEY · YOUR GOOGLE ACCOUNT · SUBJECT TO GOOGLE TERMS & QUOTAS
+        - generic [ref=f11e155]:
+          - paragraph [ref=f11e156]: 05 / AI ASSISTANCE, ON YOUR TERMS
+          - heading "Your data. Your key. Your choice." [level=2] [ref=f11e157]
+          - paragraph [ref=f11e158]: The INVORA assistant is optional. Each business connects and manages its own Gemini API key; Google processes prompts sent to its service. You decide whether to enable it.
+          - link "About the assistant" [ref=f11e159] [cursor=pointer]:
+            - /url: /assistant/
+            - text: About the assistant
+            - generic [aria-hidden] [ref=f11e160]: ↗
+      - generic [ref=f11e162]:
+        - generic [ref=f11e163]:
+          - generic [ref=f11e164]:
+            - paragraph [ref=f11e165]: 06 / MADE FOR EVERYDAY OPERATIONS
+            - heading "A steadier view of the work behind the sale." [level=2] [ref=f11e166]
+          - paragraph [ref=f11e167]: For businesses that handle physical products and want their catalogue, stock activity and order records close at hand.
+        - generic [ref=f11e168]:
+          - article [ref=f11e169]:
+            - paragraph [ref=f11e170]: RETAIL & ONLINE SELLERS
+            - heading "Know what’s on hand." [level=3] [ref=f11e171]
+            - paragraph [ref=f11e172]: Search product records, review quantities and keep sales and purchase orders nearby.
+          - article [ref=f11e173]:
+            - paragraph [ref=f11e174]: SMALL TEAMS
+            - heading "Keep changes visible." [level=3] [ref=f11e175]
+            - paragraph [ref=f11e176]: Record stock received, issued or adjusted, then refer back to movement history.
+          - article [ref=f11e177]:
+            - paragraph [ref=f11e178]: GROWING OPERATIONS
+            - heading "Review the wider picture." [level=3] [ref=f11e179]
+            - paragraph [ref=f11e180]: Use reports and supplier records to find context in the information you maintain.
+      - generic [ref=f11e182]:
+        - generic [ref=f11e183]:
+          - paragraph [ref=f11e184]: 07 / WHY INVORA
+          - heading "Clarity comes from the details." [level=2] [ref=f11e185]
+        - generic [ref=f11e186]:
+          - generic [ref=f11e187]:
+            - paragraph [ref=f11e188]: 01 / RELATED RECORDS
+            - paragraph [ref=f11e189]: Keep the context close.
+            - paragraph [ref=f11e190]: Products, suppliers, orders and stock activity connect in one workspace.
+          - generic [ref=f11e191]:
+            - paragraph [ref=f11e192]: 02 / PRACTICAL CONTROL
+            - paragraph [ref=f11e193]: Work at your pace.
+            - paragraph [ref=f11e194]: Set reorder levels, choose preferences and export inventory records.
+          - generic [ref=f11e195]:
+            - paragraph [ref=f11e196]: 03 / USEFUL OVERVIEWS
+            - paragraph [ref=f11e197]: See beyond a single list.
+            - paragraph [ref=f11e198]: Review movement, inventory value, orders and supplier summaries.
+          - generic [ref=f11e199]:
+            - paragraph [ref=f11e200]: 04 / OPTIONAL AI
+            - paragraph [ref=f11e201]: Choose when to connect.
+            - paragraph [ref=f11e202]: The Gemini assistant uses a key you provide and manage yourself.
+      - generic [ref=f11e204]:
+        - generic [ref=f11e205]:
+          - paragraph [ref=f11e206]: INVORA / START WITH CLARITY
+          - heading "Bring your business into focus." [level=2] [ref=f11e207]
+          - paragraph [ref=f11e208]: Create a free workspace and see your products, stock changes, and orders in one place.
+        - link "Get Started" [ref=f11e209] [cursor=pointer]:
+          - /url: /signup/
+    - contentinfo [ref=f11e212]:
+      - generic [ref=f11e213]:
+        - generic [ref=f11e214]:
+          - link "INVORA home" [ref=f11e215] [cursor=pointer]:
+            - /url: /
+            - img "INVORA" [ref=f11e216]
+          - paragraph [ref=f11e217]: Run Your Business with Clarity.
+          - paragraph [ref=f11e218]: Inventory, orders, suppliers and business insights in one connected workspace.
+          - link "Visit support centre" [ref=f11e219] [cursor=pointer]:
+            - /url: /support/
+            - text: Visit support centre
+            - generic [aria-hidden] [ref=f11e220]: ↗
+        - navigation "Product links" [ref=f11e221]:
+          - heading "Explore" [level=2] [ref=f11e222]
+          - list [ref=f11e223]:
+            - listitem [ref=f11e224]:
+              - link "Platform" [ref=f11e225] [cursor=pointer]:
+                - /url: /#platform
+            - listitem [ref=f11e226]:
+              - link "Inventory" [ref=f11e227] [cursor=pointer]:
+                - /url: /inventory/
+            - listitem [ref=f11e228]:
+              - link "Reports" [ref=f11e229] [cursor=pointer]:
+                - /url: /reports/
+            - listitem [ref=f11e230]:
+              - link "AI assistant" [ref=f11e231] [cursor=pointer]:
+                - /url: /assistant/
+            - listitem [ref=f11e232]:
+              - link "Pricing" [ref=f11e233] [cursor=pointer]:
+                - /url: /pricing/
+        - navigation "Company links" [ref=f11e234]:
+          - heading "Company" [level=2] [ref=f11e235]
+          - list [ref=f11e236]:
+            - listitem [ref=f11e237]:
+              - link "About us" [ref=f11e238] [cursor=pointer]:
+                - /url: /about/
+            - listitem [ref=f11e239]:
+              - link "Contact" [ref=f11e240] [cursor=pointer]:
+                - /url: /contact/
+            - listitem [ref=f11e241]:
+              - link "Support centre" [ref=f11e242] [cursor=pointer]:
+                - /url: /support/
+            - listitem [ref=f11e243]:
+              - link "Privacy policy (draft)" [ref=f11e244] [cursor=pointer]:
+                - /url: /privacy/
+            - listitem [ref=f11e245]:
+              - link "Terms of service (draft)" [ref=f11e246] [cursor=pointer]:
+                - /url: /terms/
+        - navigation "Account links" [ref=f11e247]:
+          - heading "Your account" [level=2] [ref=f11e248]
+          - list [ref=f11e249]:
+            - listitem [ref=f11e250]:
+              - link "Log in" [ref=f11e251] [cursor=pointer]:
+                - /url: /login/
+            - listitem [ref=f11e252]:
+              - link "Create an account" [ref=f11e253] [cursor=pointer]:
+                - /url: /signup/
+            - listitem [ref=f11e254]:
+              - link "Open workspace" [ref=f11e255] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=f11e257]:
+        - paragraph [ref=f11e258]: © 2026 INVORA. All rights reserved.
+        - navigation "Footer legal and contact links" [ref=f11e259]:
+          - link "Privacy" [ref=f11e260] [cursor=pointer]:
+            - /url: /privacy/
+          - link "Terms" [ref=f11e261] [cursor=pointer]:
+            - /url: /terms/
+          - link "Contact support" [ref=f11e262] [cursor=pointer]:
+            - /url: /support/

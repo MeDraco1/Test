@@ -11,6 +11,7 @@ const navigation = [
 	{ id: 'inventory', label: 'Inventory', href: '/inventory/', icon: 'stock' },
 	{ id: 'operations', label: 'Stock Operations', href: '/operations/', icon: 'move' },
 	{ id: 'orders', label: 'Orders', href: '/orders/', icon: 'orders' },
+	{ id: 'finance', label: 'Finances', href: '/finances/', icon: 'card' },
 	{ id: 'calculator', label: 'Calculator', href: '/calculator/', icon: 'calculator' },
 	{ id: 'reports', label: 'Reports', href: '/reports/', icon: 'chart' },
 	{ id: 'suppliers', label: 'Suppliers', href: '/suppliers/', icon: 'users' },
@@ -21,7 +22,7 @@ const navigation = [
 <a href="#mainContent" class="sr-only z-50 rounded-md bg-panel px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:shadow-popover">Skip to content</a>
 <div class="min-h-screen bg-canvas text-ink">
 	<button id="mobileScrim" type="button" class="fixed inset-0 z-30 hidden bg-black/35 lg:hidden" aria-label="Close navigation" tabindex="-1"></button>
-	<aside id="appSidebar" class="fixed inset-y-0 left-0 z-40 flex w-[248px] -translate-x-full flex-col border-r border-line bg-panel transition-transform duration-200 lg:translate-x-0">
+	<aside id="appSidebar" inert aria-hidden="true" class="fixed inset-y-0 left-0 z-40 flex w-[248px] -translate-x-full flex-col border-r border-line bg-canvas transition-transform duration-200 lg:translate-x-0">
 		<a href="/dashboard/" class="flex h-[72px] items-center border-b border-line px-6" aria-label="INVORA home">
 			<img src="/invora-logo.svg" alt="INVORA" width="150" height="40" class="brand-logo brand-logo--light h-8 w-auto" />
 			<img src="/invora-logo-dark.svg" alt="" aria-hidden="true" width="150" height="40" class="brand-logo brand-logo--dark h-8 w-auto" />
@@ -79,7 +80,7 @@ const navigation = [
 	</aside>
 
 	<div class="min-w-0 lg:pl-[248px]">
-		<header class="sticky top-0 z-20 flex h-[68px] items-center gap-3 border-b border-line bg-panel/95 px-4 backdrop-blur sm:px-6 lg:px-8">
+		<header class="sticky top-0 z-20 flex h-[68px] items-center gap-3 border-b border-line bg-canvas/95 px-4 backdrop-blur sm:px-6 lg:px-8">
 			<button id="mobileMenuToggle" type="button" class="grid size-10 shrink-0 place-items-center rounded-lg border border-line text-muted hover:bg-panel-muted hover:text-ink lg:hidden" aria-label="Open navigation" aria-controls="appSidebar" aria-expanded="false"><Icon name="menu" size={19} /></button>
 			<form id="globalSearchForm" class="relative min-w-0 flex-1 sm:max-w-[420px]" role="search">
 				<label class="sr-only" for="globalSearch">Search inventory</label>
@@ -104,6 +105,45 @@ const navigation = [
 	</div>
 </div>
 <div id="toastRegion" class="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-[min(420px,calc(100vw-2rem))] flex-col gap-2" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<div id="floatingCalculator" class="fixed bottom-20 right-4 z-50 w-[min(350px,calc(100vw-2rem))]" data-floating-calculator>
+	<section id="floatingCalculatorPanel" class="mb-2 max-h-[calc(100dvh-7rem)] origin-bottom-right overflow-y-auto rounded-2xl border border-line bg-panel shadow-popover transition duration-200 ease-out" aria-label="Quick calculator" hidden>
+		<div class="flex items-center gap-2 border-b border-line px-4 py-3">
+			<span class="grid size-8 place-items-center rounded-lg bg-brand-soft text-brand"><Icon name="calculator" size={16} /></span>
+			<div class="min-w-0 flex-1"><h2 class="text-xs font-semibold text-ink">Quick calculator</h2><p class="text-[10px] text-muted">Scientific expressions and history</p></div>
+			<a href="/calculator/" class="rounded-md px-2 py-1 text-[10px] font-semibold text-brand hover:bg-brand-soft" aria-label="Open full scientific calculator">Full</a>
+			<button id="floatingCalculatorClose" type="button" class="grid size-8 place-items-center rounded-lg text-muted hover:bg-panel-muted hover:text-ink" aria-label="Close calculator"><Icon name="close" size={15} /></button>
+		</div>
+		<div class="p-3">
+			<form id="floatingCalculatorForm" class="rounded-xl border border-line bg-panel-muted p-3">
+				<label for="floatingCalculatorExpression" class="sr-only">Calculator expression</label>
+				<input id="floatingCalculatorExpression" type="text" maxlength="512" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 125 * 1.05 or sqrt(81)" class="w-full bg-transparent text-right font-mono text-xs text-muted placeholder:text-subtle focus:outline-none" aria-describedby="floatingCalculatorHelp" />
+				<output id="floatingCalculatorResult" class="mt-2 block min-h-9 overflow-x-auto text-right font-mono text-2xl font-semibold tracking-tight text-ink" aria-live="polite" aria-atomic="true">0</output>
+				<div class="mt-1 flex justify-end"><button id="floatingCalculatorCopy" type="button" class="inline-flex items-center gap-1 rounded px-1.5 py-1 text-[10px] font-semibold text-muted hover:bg-panel hover:text-brand"><Icon name="copy" size={12} />Copy result</button></div>
+				<p id="floatingCalculatorError" class="mt-1 hidden text-right text-[10px] text-danger" role="alert"></p>
+				<p id="floatingCalculatorHelp" class="mt-1 text-right text-[9px] text-muted">Type a function such as sin(30), or use the keys below.</p>
+			</form>
+			<div class="mt-2 grid grid-cols-4 gap-1.5" role="group" aria-label="Calculator keypad">
+				<button type="button" data-mini-action="clear" class="mini-calc-key mini-calc-key--quiet">AC</button><button type="button" data-mini-insert="(" class="mini-calc-key mini-calc-key--quiet">(</button><button type="button" data-mini-insert=")" class="mini-calc-key mini-calc-key--quiet">)</button><button type="button" data-mini-insert="/" class="mini-calc-key mini-calc-key--operator">÷</button>
+				<button type="button" data-mini-insert="7" class="mini-calc-key">7</button><button type="button" data-mini-insert="8" class="mini-calc-key">8</button><button type="button" data-mini-insert="9" class="mini-calc-key">9</button><button type="button" data-mini-insert="*" class="mini-calc-key mini-calc-key--operator">×</button>
+				<button type="button" data-mini-insert="4" class="mini-calc-key">4</button><button type="button" data-mini-insert="5" class="mini-calc-key">5</button><button type="button" data-mini-insert="6" class="mini-calc-key">6</button><button type="button" data-mini-insert="-" class="mini-calc-key mini-calc-key--operator">−</button>
+				<button type="button" data-mini-insert="1" class="mini-calc-key">1</button><button type="button" data-mini-insert="2" class="mini-calc-key">2</button><button type="button" data-mini-insert="3" class="mini-calc-key">3</button><button type="button" data-mini-insert="+" class="mini-calc-key mini-calc-key--operator">+</button>
+				<button type="button" data-mini-insert="%" class="mini-calc-key mini-calc-key--quiet">%</button><button type="button" data-mini-insert="0" class="mini-calc-key">0</button><button type="button" data-mini-insert="." class="mini-calc-key">.</button><button type="submit" class="mini-calc-key mini-calc-key--equals" aria-label="Calculate">=</button>
+			</div>
+			<div class="mt-2 grid grid-cols-4 gap-1.5" role="group" aria-label="Scientific functions">
+				<button type="button" data-mini-insert="sin(" class="mini-calc-key mini-calc-key--quiet !min-h-7 !text-[10px]">sin(</button><button type="button" data-mini-insert="sqrt(" class="mini-calc-key mini-calc-key--quiet !min-h-7 !text-[10px]">√</button><button type="button" data-mini-insert="pi" class="mini-calc-key mini-calc-key--quiet !min-h-7 !text-[10px]">π</button><button type="button" data-mini-insert="^" class="mini-calc-key mini-calc-key--quiet !min-h-7 !text-[10px]">xʸ</button>
+			</div>
+			<div class="mt-2 flex items-center justify-between border-t border-line pt-2"><h3 class="text-[10px] font-semibold text-muted">Recent calculations</h3><button id="floatingCalculatorClearHistory" type="button" class="text-[10px] font-medium text-muted hover:text-ink">Clear</button></div>
+			<ol id="floatingCalculatorHistory" class="mt-1 max-h-24 space-y-0.5 overflow-y-auto" aria-label="Recent calculations"></ol>
+		</div>
+	</section>
+	<button id="floatingCalculatorToggle" type="button" class="ml-auto flex h-11 items-center gap-2 rounded-full border border-line bg-panel px-4 text-xs font-semibold text-ink shadow-popover transition hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" aria-expanded="false" aria-controls="floatingCalculatorPanel" aria-label="Open quick calculator"><Icon name="calculator" size={17} /><span>Calculator</span></button>
+</div>
+
+<script>
+	import { initFloatingCalculator } from '../scripts/floating-calculator.js';
+	initFloatingCalculator();
+</script>
 
 <script>
 	import { initShell } from '../scripts/shell.js';

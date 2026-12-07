@@ -1,0 +1,3 @@
+[   99083ms] [ERROR] [vite] JSHandle@object @ http://127.0.0.1:4321/@vite/client:368
+[   99103ms] [ERROR] [vite] Failed to reload /src/styles/global.css. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:4321/@vite/client:368
+[   99112ms] [WARNING] [JavaScript Warning: "Loading failed for the module with source “http://127.0.0.1:4321/src/styles/global.css?t=1796475225417”." {file: "http://127.0.0.1:4321/@vite/client" line: 0}] @ http://127.0.0.1:4321/@vite/client:1
