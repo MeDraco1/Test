@@ -3,55 +3,151 @@ import PublicLayout from '../layouts/PublicLayout.astro';
 import Icon from '../components/Icon.astro';
 ---
 <PublicLayout title="Run Your Business with Clarity" description="INVORA brings products, inventory, stock operations, sales and purchase orders, suppliers, reports and an optional Gemini assistant into one organized platform.">
-  <section class="template-hero" aria-labelledby="home-title">
-    <div class="template-hero-arch" data-video-frame>
-      <video id="homeHeroVideo" class="template-hero-motion" data-ambient-video autoplay loop muted playsinline preload="metadata" poster="/invora-home-hero-poster.jpg" aria-hidden="true">
-        <source src="/invora-home-hero.mp4" type="video/mp4" />
-      </video>
-      <img class="template-hero-still" src="/invora-home-hero-poster.jpg" alt="" fetchpriority="high" />
-      <button class="ambient-video-toggle" type="button" data-video-toggle aria-label="Pause background video">Pause video</button>
+  <section class="invora-hero brand-hero" aria-labelledby="home-title" data-motion-scene>
+    <div class="brand-hero-field" aria-hidden="true"></div>
+    <div class="brand-hero-glow brand-hero-glow--one" aria-hidden="true"></div>
+    <div class="brand-hero-glow brand-hero-glow--two" aria-hidden="true"></div>
+
+    <div class="invora-flow brand-hero-visual" data-motion-tilt aria-hidden="true">
+      <svg class="invora-flow-art invora-flow-art--wide" viewBox="0 0 560 510" focusable="false">
+        <defs>
+          <linearGradient id="homeMarkGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#A78BFA" />
+            <stop offset="48%" stop-color="#7954F5" />
+            <stop offset="100%" stop-color="#4B2BD8" />
+          </linearGradient>
+        </defs>
+        <path class="flow-connector" d="M114 172 C182 116 234 118 282 172 S392 229 454 172" />
+        <path class="flow-connector flow-connector--fine" d="M112 338 C182 392 245 390 294 338 S405 283 458 338" />
+        <path class="flow-ribbon" d="M76 420 L142 294 L208 420 L274 294" />
+
+        <g class="flow-panel flow-panel--products" transform="translate(28 54)">
+          <rect width="190" height="136" rx="18" />
+          <path class="flow-panel-rule" d="M0 42h190" />
+          <circle class="flow-beacon" cx="162" cy="24" r="4" />
+          <text class="flow-eyebrow" x="22" y="28">CATALOG</text>
+          <path class="flow-icon" d="M24 61h34M24 78h54M24 95h42" />
+          <text class="flow-small" x="22" y="120">Products &amp; stock</text>
+        </g>
+
+        <g class="flow-panel flow-panel--brand" transform="translate(190 188)">
+          <rect width="182" height="136" rx="18" />
+          <path class="flow-panel-rule" d="M0 42h182" />
+          <circle class="flow-beacon flow-beacon--two" cx="154" cy="24" r="4" />
+          <text class="flow-eyebrow" x="22" y="28">INVORA</text>
+          <g transform="translate(24 50) scale(.46)">
+            <path class="flow-mark flow-mark--gradient" d="M 0 132 L 76 0 L 152 132 L 228 0" />
+          </g>
+          <text class="flow-small" x="22" y="113">One connected workspace</text>
+        </g>
+
+        <g class="flow-panel flow-panel--reports" transform="translate(350 54)">
+          <rect width="184" height="136" rx="18" />
+          <path class="flow-panel-rule" d="M0 42h184" />
+          <circle class="flow-beacon flow-beacon--three" cx="156" cy="24" r="4" />
+          <text class="flow-eyebrow" x="22" y="28">REPORTS</text>
+          <path class="flow-bar flow-bar--one" d="M28 105v-28" />
+          <path class="flow-bar flow-bar--two" d="M56 105v-45" />
+          <path class="flow-bar flow-bar--three" d="M84 105v-34" />
+          <path class="flow-bar flow-bar--four" d="M112 105v-55" />
+          <path class="flow-bar flow-bar--five" d="M140 105v-40" />
+          <text class="flow-small" x="22" y="124">Movement &amp; value</text>
+        </g>
+      </svg>
+
+      <svg class="invora-flow-art invora-flow-art--compact" viewBox="0 0 420 430" focusable="false">
+        <path class="flow-connector" d="M68 132 C128 86 177 88 214 132 S308 178 356 132" />
+        <path class="flow-ribbon" d="M58 366 L120 250 L182 366 L244 250" />
+        <g class="flow-panel flow-panel--products" transform="translate(26 34)">
+          <rect width="150" height="106" rx="16" />
+          <circle class="flow-beacon" cx="126" cy="22" r="4" />
+          <text class="flow-eyebrow" x="18" y="28">CATALOG</text>
+          <path class="flow-icon" d="M20 54h40M20 70h58" />
+          <text class="flow-small" x="18" y="92">Products &amp; stock</text>
+        </g>
+        <g class="flow-panel flow-panel--brand" transform="translate(132 164)">
+          <rect width="156" height="106" rx="16" />
+          <circle class="flow-beacon flow-beacon--two" cx="130" cy="22" r="4" />
+          <text class="flow-eyebrow" x="18" y="28">INVORA</text>
+          <g transform="translate(20 42) scale(.42)">
+            <path class="flow-mark flow-mark--gradient" d="M 0 132 L 76 0 L 152 132 L 228 0" />
+          </g>
+          <text class="flow-small" x="18" y="92">Connected workspace</text>
+        </g>
+        <g class="flow-panel flow-panel--reports" transform="translate(244 34)">
+          <rect width="150" height="106" rx="16" />
+          <circle class="flow-beacon flow-beacon--three" cx="126" cy="22" r="4" />
+          <text class="flow-eyebrow" x="18" y="28">REPORTS</text>
+          <path class="flow-bar flow-bar--one" d="M24 84v-22" />
+          <path class="flow-bar flow-bar--two" d="M48 84v-36" />
+          <path class="flow-bar flow-bar--three" d="M72 84v-27" />
+          <path class="flow-bar flow-bar--four" d="M96 84v-43" />
+          <path class="flow-bar flow-bar--five" d="M120 84v-31" />
+        </g>
+      </svg>
     </div>
-    <div class="template-hero-content">
-      <p class="template-hero-kicker">A calmer way to run your business</p>
-      <h1 id="home-title" class="template-hero-title">Stock, in flow.</h1>
-      <p class="template-hero-subtitle">Inventory, orders and insights &mdash; gathered in one place.</p>
-      <a href="/signup/" class="template-hero-cta">Discover INVORA <span aria-hidden="true">&#8599;</span></a>
+
+    <div class="invora-hero-content brand-hero-content">
+      <div>
+        <p class="brand-kicker" data-motion-item>
+          <svg class="brand-kicker-mark" viewBox="0 0 240 132" aria-hidden="true" focusable="false">
+            <path d="M 0 132 L 76 0 L 152 132 L 228 0" />
+          </svg>
+          Inventory intelligence for product businesses
+        </p>
+        <h1 id="home-title" class="invora-hero-title brand-title" data-motion-item>
+          <span>Stock,</span>
+          <span>in flow.</span>
+        </h1>
+        <p class="brand-subtitle" data-motion-item>Inventory, orders and insight gathered into one precise workspace — from the product record to the wider business picture.</p>
+        <div class="brand-actions" data-motion-item>
+          <a href="/signup/" class="brand-cta" data-motion-magnetic>Create your workspace <Icon name="arrow" size={16} /></a>
+          <a href="/#platform" class="hero-explore-link">See the system <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
     </div>
-    <div class="template-hero-note"><span>One considered workspace</span><span>Products &middot; Operations &middot; Reports</span></div>
+
+    <div class="brand-hero-strip" data-motion-item aria-label="Core INVORA areas">
+      <p>SYSTEM VIEW</p>
+      <a href="/inventory/">Products <span aria-hidden="true">↗</span></a>
+      <a href="/operations/">Operations <span aria-hidden="true">↗</span></a>
+      <a href="/reports/">Reports <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 
   <section id="platform" class="editorial-section scroll-mt-16 bg-canvas px-5 py-20 sm:px-8 sm:py-28">
     <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.82fr_1.18fr] lg:gap-24">
-      <div data-reveal>
+      <div data-motion-reveal>
         <p class="editorial-kicker">01 <span>/</span> A CONNECTED WORKSPACE</p>
-        <h2 class="editorial-heading mt-6">Make the moving parts easier to see.</h2>
+        <h2 class="editorial-heading mt-6" data-motion-copy>Make the moving parts easier to see.</h2>
       </div>
-      <div class="lg:pt-14" data-reveal>
+      <div class="lg:pt-14" data-motion-reveal>
         <p class="max-w-2xl text-lg leading-8 text-muted">Products, stock changes, orders and supplier records belong to the same business story. INVORA brings those everyday records together, so you can move between the detail and the wider picture.</p>
-        <a href="/signup/" class="editorial-link mt-8">Create a free workspace <span aria-hidden="true">↗</span></a>
+        <a href="/signup/" class="editorial-link mt-8" data-motion-magnetic>Create a free workspace <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="mx-auto mt-16 max-w-7xl border-y border-line sm:mt-24">
+    <div class="mx-auto mt-16 max-w-7xl border-y border-line sm:mt-24" data-motion-stagger>
       <div class="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
-        <a href="/inventory/" class="editorial-row group" data-reveal><span class="font-mono text-[10px] text-brand">A / CATALOG</span><span class="font-editorial text-3xl text-ink">Products</span><span class="text-muted transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
-        <a href="/operations/" class="editorial-row group" data-reveal><span class="font-mono text-[10px] text-brand">B / ACTIVITY</span><span class="font-editorial text-3xl text-ink">Stock movements</span><span class="text-muted transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
-        <a href="/orders/" class="editorial-row group" data-reveal><span class="font-mono text-[10px] text-brand">C / ORDERS</span><span class="font-editorial text-3xl text-ink">Sales & purchases</span><span class="text-muted transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
+        <a href="/inventory/" class="editorial-row group"><span class="font-mono text-[10px] text-brand">A / CATALOG</span><span class="font-editorial text-3xl text-ink">Products</span><span class="text-muted transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
+        <a href="/operations/" class="editorial-row group"><span class="font-mono text-[10px] text-brand">B / ACTIVITY</span><span class="font-editorial text-3xl text-ink">Stock movements</span><span class="text-muted transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
+        <a href="/orders/" class="editorial-row group"><span class="font-mono text-[10px] text-brand">C / ORDERS</span><span class="font-editorial text-3xl text-ink">Sales & purchases</span><span class="text-muted transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <figure class="editorial-stockroom mx-auto mt-14 max-w-7xl" data-reveal>
+    <figure class="editorial-stockroom mx-auto mt-14 max-w-7xl" data-motion-reveal>
       <img src="/invora-editorial-stockroom.jpg" alt="A small business stockroom with neatly arranged parcels and a stock ledger." loading="lazy" />
       <figcaption><span>THE DETAILS, IN THEIR PLACE</span><span>Products, movements, orders, insight.</span></figcaption>
-    </figure>  </section>
+    </figure>
+  </section>
 
   <section class="editorial-section border-y border-line bg-panel px-5 py-20 sm:px-8 sm:py-28">
     <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-20">
-      <div data-reveal>
+      <div data-motion-reveal>
         <p class="editorial-kicker">02 <span>/</span> INVENTORY & PRODUCT MANAGEMENT</p>
-        <h2 class="editorial-heading mt-6">Start with a well-kept product record.</h2>
+        <h2 class="editorial-heading mt-6" data-motion-copy>Start with a well-kept product record.</h2>
         <p class="mt-6 max-w-lg text-base leading-7 text-muted">Keep product details, categories, costs, quantities and reorder levels in one searchable catalogue. Review stock history when you need to understand what changed.</p>
         <a href="/inventory/" class="editorial-link mt-8">Explore inventory <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="editorial-product-panel" data-reveal aria-label="Illustrative product record">
+      <div class="editorial-product-panel product-orbit" data-motion-reveal aria-label="Illustrative product record">
         <div class="flex items-start justify-between border-b border-white/15 pb-5">
           <div><p class="font-mono text-[9px] uppercase tracking-[.16em] text-[#c6bcff]">WORKSPACE / PRODUCT RECORD</p><h3 class="mt-3 font-editorial text-3xl text-white sm:text-4xl">A considered catalogue.</h3></div>
           <span class="font-mono text-[10px] text-white/50">INVORA</span>
@@ -70,17 +166,17 @@ import Icon from '../components/Icon.astro';
   <section class="editorial-section bg-[#232824] px-5 py-20 text-white sm:px-8 sm:py-28">
     <div class="mx-auto max-w-7xl">
       <div class="grid gap-8 md:grid-cols-[.7fr_1.3fr] md:items-end">
-        <div data-reveal><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#c6bcff]">03 <span class="px-1">/</span> BUSINESS WORKFLOWS</p><h2 class="mt-5 font-editorial text-5xl leading-none tracking-[-.03em] sm:text-6xl">From order to overview.</h2></div>
-        <p class="max-w-2xl text-base leading-7 text-white/65 md:justify-self-end" data-reveal>Follow sales and purchase orders alongside the products and suppliers they involve. Then use the reports built from your workspace records to review activity in context.</p>
+        <div data-motion-reveal><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#c6bcff]">03 <span class="px-1">/</span> BUSINESS WORKFLOWS</p><h2 class="mt-5 font-editorial text-5xl leading-none tracking-[-.03em] sm:text-6xl" data-motion-copy>From order to overview.</h2></div>
+        <p class="max-w-2xl text-base leading-7 text-white/65 md:justify-self-end" data-motion-reveal>Follow sales and purchase orders alongside the products and suppliers they involve. Then use the reports built from your workspace records to review activity in context.</p>
       </div>
-      <div class="mt-14 grid border-t border-white/20 md:grid-cols-2 md:divide-x md:divide-white/20">
-        <a href="/orders/" class="workflow-panel group" data-reveal>
+      <div class="mt-14 grid border-t border-white/20 md:grid-cols-2 md:divide-x md:divide-white/20" data-motion-stagger>
+        <a href="/orders/" class="workflow-panel group">
           <span class="font-mono text-[10px] uppercase tracking-[.14em] text-[#c6bcff]">01 — RECORD THE WORK</span>
           <h3 class="mt-10 font-editorial text-4xl text-white sm:text-5xl">Sales & purchases</h3>
           <p class="mt-4 max-w-md leading-7 text-white/65">Track sales orders, purchase orders and supplier records in the same workspace as your inventory.</p>
           <span class="mt-9 inline-flex items-center gap-3 border-b border-white/35 pb-2 text-sm text-white">View order workflows <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></span>
         </a>
-        <a href="/reports/" class="workflow-panel group" data-reveal>
+        <a href="/reports/" class="workflow-panel group">
           <span class="font-mono text-[10px] uppercase tracking-[.14em] text-[#c6bcff]">02 — REVIEW THE PATTERN</span>
           <h3 class="mt-10 font-editorial text-4xl text-white sm:text-5xl">Reports & analytics</h3>
           <p class="mt-4 max-w-md leading-7 text-white/65">Explore inventory value and movement, order performance, supplier purchases and category summaries.</p>
@@ -92,12 +188,12 @@ import Icon from '../components/Icon.astro';
 
   <section class="editorial-section bg-canvas px-5 py-20 sm:px-8 sm:py-28">
     <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_.9fr] lg:items-center lg:gap-24">
-      <div data-reveal>
+      <div data-motion-reveal>
         <p class="editorial-kicker">04 <span>/</span> A NOTE ON INVOICES</p>
-        <h2 class="editorial-heading mt-6">Some parts of the work are still ahead.</h2>
+        <h2 class="editorial-heading mt-6" data-motion-copy>Some parts of the work are still ahead.</h2>
         <p class="mt-6 max-w-xl text-base leading-7 text-muted">Invoice and receipt creation is not available in the current INVORA web release. We’ll describe it here when it’s ready; for now, the platform focuses on inventory, orders, suppliers and reports.</p>
       </div>
-      <div class="border-y border-line py-7" data-reveal>
+      <div class="border-y border-line py-7" data-motion-reveal>
         <p class="font-mono text-[10px] uppercase tracking-[.15em] text-brand">CURRENT WEB RELEASE</p>
         <ul class="mt-4 divide-y divide-line">
           <li class="flex items-center justify-between gap-5 py-4"><span class="text-ink">Products, stock & movements</span><span class="font-mono text-[9px] uppercase tracking-wide text-brand">Available</span></li>
@@ -110,7 +206,7 @@ import Icon from '../components/Icon.astro';
 
   <section class="editorial-section border-y border-line bg-panel px-5 py-20 sm:px-8 sm:py-28">
     <div class="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-24">
-      <div class="order-2 border border-line bg-canvas p-6 sm:p-8 lg:order-1" data-reveal>
+      <div class="order-2 border border-line bg-canvas p-6 sm:p-8 lg:order-1" data-motion-reveal>
         <p class="font-mono text-[9px] uppercase tracking-[.16em] text-brand">OPTIONAL GEMINI ASSISTANT</p>
         <div class="mt-7 border-l-2 border-brand pl-5">
           <p class="font-editorial text-3xl leading-tight text-ink sm:text-4xl">Ask a question of the records you already keep.</p>
@@ -118,9 +214,9 @@ import Icon from '../components/Icon.astro';
         </div>
         <p class="mt-8 border-t border-line pt-4 font-mono text-[9px] leading-5 text-subtle">YOUR KEY · YOUR GOOGLE ACCOUNT · SUBJECT TO GOOGLE TERMS & QUOTAS</p>
       </div>
-      <div class="order-1 lg:order-2" data-reveal>
+      <div class="order-1 lg:order-2" data-motion-reveal>
         <p class="editorial-kicker">05 <span>/</span> AI ASSISTANCE, ON YOUR TERMS</p>
-        <h2 class="editorial-heading mt-6">Your data. Your key. Your choice.</h2>
+        <h2 class="editorial-heading mt-6" data-motion-copy>Your data. Your key. Your choice.</h2>
         <p class="mt-6 max-w-xl text-base leading-7 text-muted">The INVORA assistant is optional. Each business connects and manages its own Gemini API key; Google processes prompts sent to its service. You decide whether to enable it.</p>
         <a href="/assistant/" class="editorial-link mt-8">About the assistant <span aria-hidden="true">↗</span></a>
       </div>
@@ -130,21 +226,21 @@ import Icon from '../components/Icon.astro';
   <section class="editorial-section bg-canvas px-5 py-20 sm:px-8 sm:py-28">
     <div class="mx-auto max-w-7xl">
       <div class="grid gap-8 md:grid-cols-[.8fr_1.2fr] md:items-end">
-        <div data-reveal><p class="editorial-kicker">06 <span>/</span> MADE FOR EVERYDAY OPERATIONS</p><h2 class="editorial-heading mt-6">A steadier view of the work behind the sale.</h2></div>
-        <p class="max-w-xl leading-7 text-muted md:justify-self-end" data-reveal>For businesses that handle physical products and want their catalogue, stock activity and order records close at hand.</p>
+        <div data-motion-reveal><p class="editorial-kicker">06 <span>/</span> MADE FOR EVERYDAY OPERATIONS</p><h2 class="editorial-heading mt-6" data-motion-copy>A steadier view of the work behind the sale.</h2></div>
+        <p class="max-w-xl leading-7 text-muted md:justify-self-end" data-motion-reveal>For businesses that handle physical products and want their catalogue, stock activity and order records close at hand.</p>
       </div>
-      <div class="mt-14 grid border-t border-line md:grid-cols-3 md:divide-x md:divide-line">
-        <article class="usecase-panel" data-reveal><p class="font-mono text-[9px] uppercase tracking-[.15em] text-brand">RETAIL & ONLINE SELLERS</p><h3 class="mt-6 font-editorial text-3xl text-ink">Know what’s on hand.</h3><p class="mt-3 text-sm leading-6 text-muted">Search product records, review quantities and keep sales and purchase orders nearby.</p></article>
-        <article class="usecase-panel" data-reveal><p class="font-mono text-[9px] uppercase tracking-[.15em] text-brand">SMALL TEAMS</p><h3 class="mt-6 font-editorial text-3xl text-ink">Keep changes visible.</h3><p class="mt-3 text-sm leading-6 text-muted">Record stock received, issued or adjusted, then refer back to movement history.</p></article>
-        <article class="usecase-panel" data-reveal><p class="font-mono text-[9px] uppercase tracking-[.15em] text-brand">GROWING OPERATIONS</p><h3 class="mt-6 font-editorial text-3xl text-ink">Review the wider picture.</h3><p class="mt-3 text-sm leading-6 text-muted">Use reports and supplier records to find context in the information you maintain.</p></article>
+      <div class="mt-14 grid border-t border-line md:grid-cols-3 md:divide-x md:divide-line" data-motion-stagger>
+        <article class="usecase-panel"><p class="font-mono text-[9px] uppercase tracking-[.15em] text-brand">RETAIL & ONLINE SELLERS</p><h3 class="mt-6 font-editorial text-3xl text-ink">Know what’s on hand.</h3><p class="mt-3 text-sm leading-6 text-muted">Search product records, review quantities and keep sales and purchase orders nearby.</p></article>
+        <article class="usecase-panel"><p class="font-mono text-[9px] uppercase tracking-[.15em] text-brand">SMALL TEAMS</p><h3 class="mt-6 font-editorial text-3xl text-ink">Keep changes visible.</h3><p class="mt-3 text-sm leading-6 text-muted">Record stock received, issued or adjusted, then refer back to movement history.</p></article>
+        <article class="usecase-panel"><p class="font-mono text-[9px] uppercase tracking-[.15em] text-brand">GROWING OPERATIONS</p><h3 class="mt-6 font-editorial text-3xl text-ink">Review the wider picture.</h3><p class="mt-3 text-sm leading-6 text-muted">Use reports and supplier records to find context in the information you maintain.</p></article>
       </div>
     </div>
   </section>
 
   <section class="editorial-section bg-[#efedfb] px-5 py-20 text-[#232824] sm:px-8 sm:py-28">
     <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
-      <div data-reveal><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#4932bd]">07 <span class="px-1">/</span> WHY INVORA</p><h2 class="mt-6 font-editorial text-5xl leading-[.98] tracking-[-.035em] sm:text-6xl">Clarity comes from the details.</h2></div>
-      <div class="grid divide-y divide-[#dfe4df] border-y border-[#dfe4df] sm:grid-cols-2 sm:divide-x sm:divide-y-0" data-reveal>
+      <div data-motion-reveal><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#4932bd]">07 <span class="px-1">/</span> WHY INVORA</p><h2 class="mt-6 font-editorial text-5xl leading-[.98] tracking-[-.035em] sm:text-6xl" data-motion-copy>Clarity comes from the details.</h2></div>
+      <div class="grid divide-y divide-[#dfe4df] border-y border-[#dfe4df] sm:grid-cols-2 sm:divide-x sm:divide-y-0" data-motion-reveal>
         <div class="py-6 sm:pr-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#5b43d6]">01 / RELATED RECORDS</p><p class="mt-4 font-editorial text-2xl">Keep the context close.</p><p class="mt-2 text-sm leading-6 text-[#536057]">Products, suppliers, orders and stock activity connect in one workspace.</p></div>
         <div class="py-6 sm:pl-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#5b43d6]">02 / PRACTICAL CONTROL</p><p class="mt-4 font-editorial text-2xl">Work at your pace.</p><p class="mt-2 text-sm leading-6 text-[#536057]">Set reorder levels, choose preferences and export inventory records.</p></div>
         <div class="py-6 sm:pr-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#5b43d6]">03 / USEFUL OVERVIEWS</p><p class="mt-4 font-editorial text-2xl">See beyond a single list.</p><p class="mt-2 text-sm leading-6 text-[#536057]">Review movement, inventory value, orders and supplier summaries.</p></div>
@@ -156,10 +252,10 @@ import Icon from '../components/Icon.astro';
   <section id="data-practices" class="editorial-section scroll-mt-16 bg-panel px-5 py-20 sm:px-8 sm:py-24">
     <div class="mx-auto max-w-7xl">
       <div class="grid gap-5 border-b border-line pb-8 md:grid-cols-[.8fr_1.2fr] md:items-end">
-        <div><p class="font-mono text-[10px] uppercase tracking-[.16em] text-brand">INVORA / DATA & CONTROL</p><h2 class="mt-4 max-w-xl font-editorial text-4xl leading-tight tracking-[-.035em] text-ink sm:text-5xl">Know where your records go.</h2></div>
-        <p class="max-w-2xl text-sm leading-6 text-muted">The hosted web workspace and the older desktop app store data separately. Gemini is optional, and it only receives a prompt and relevant workspace context when you use it.</p>
+        <div data-motion-reveal><p class="font-mono text-[10px] uppercase tracking-[.16em] text-brand">INVORA / DATA & CONTROL</p><h2 class="mt-4 max-w-xl font-editorial text-4xl leading-tight tracking-[-.035em] text-ink sm:text-5xl" data-motion-copy>Know where your records go.</h2></div>
+        <p class="max-w-2xl text-sm leading-6 text-muted" data-motion-reveal>The hosted web workspace and the older desktop app store data separately. Gemini is optional, and it only receives a prompt and relevant workspace context when you use it.</p>
       </div>
-      <div class="grid divide-y divide-line border-b border-line md:grid-cols-3 md:divide-x md:divide-y-0">
+      <div class="grid divide-y divide-line border-b border-line md:grid-cols-3 md:divide-x md:divide-y-0" data-motion-stagger>
         <article class="py-6 md:pr-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-brand">01 / HOSTED WEB</p><h3 class="mt-3 font-editorial text-2xl text-ink">A workspace in the cloud.</h3><p class="mt-2 text-sm leading-6 text-muted">Web account records are stored in that account’s Supabase workspace. Older desktop files are not imported automatically.</p></article>
         <article class="py-6 md:px-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-brand">02 / GEMINI</p><h3 class="mt-3 font-editorial text-2xl text-ink">Only when you ask.</h3><p class="mt-2 text-sm leading-6 text-muted">When used, your message and relevant inventory context are sent to Google Gemini with the key you connect. The hosted assistant is read-only.</p></article>
         <article class="py-6 md:pl-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-brand">03 / CURRENT LIMITS</p><h3 class="mt-3 font-editorial text-2xl text-ink">Still preparing for launch.</h3><p class="mt-2 text-sm leading-6 text-muted">Privacy and Terms are drafts. Restore and self-service account deletion are not available yet. Review the current limits before adding business data.</p><a href="/about/#data" class="mt-3 inline-flex text-sm font-semibold text-brand-strong hover:underline">Data and AI details <span class="ml-1" aria-hidden="true">→</span></a></article>
@@ -169,9 +265,10 @@ import Icon from '../components/Icon.astro';
 
   <section class="editorial-section relative isolate overflow-hidden bg-[#232824] px-5 py-24 text-white sm:px-8 sm:py-32">
     <div aria-hidden="true" class="pointer-events-none absolute -right-40 top-[-16rem] -z-10 size-[42rem] rounded-full bg-[#5b43d6]/20 blur-[100px]"></div>
-    <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_auto] md:items-end" data-reveal>
-      <div><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#c6bcff]">INVORA / START WITH CLARITY</p><h2 class="mt-6 max-w-3xl font-editorial text-5xl leading-[.96] tracking-[-.035em] sm:text-7xl">Bring your business into focus.</h2><p class="mt-5 max-w-2xl text-base leading-7 text-white/70">Create a free workspace and see your products, stock changes, and orders in one place.</p></div>
-      <a href="/signup/" class="inline-flex min-h-12 items-center justify-center gap-3 border border-[#a99afa] bg-[#5b43d6] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#4932bd]">Get Started <Icon name="arrow" size={16} /></a>
+    <div aria-hidden="true" class="pointer-events-none absolute -left-28 bottom-[-18rem] -z-10 size-[34rem] rounded-full bg-[#a78bfa]/10 blur-[90px]"></div>
+    <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_auto] md:items-end" data-motion-reveal>
+      <div><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#c6bcff]">INVORA / START WITH CLARITY</p><h2 class="mt-6 max-w-3xl font-editorial text-5xl leading-[.96] tracking-[-.035em] sm:text-7xl" data-motion-copy>Bring your business into focus.</h2><p class="mt-5 max-w-2xl text-base leading-7 text-white/70">Create a free workspace and see your products, stock changes, and orders in one place.</p></div>
+      <a href="/signup/" class="brand-cta brand-cta--light inline-flex min-h-12 items-center justify-center gap-3 px-6 text-sm font-semibold" data-motion-magnetic>Get Started <Icon name="arrow" size={16} /></a>
     </div>
   </section>
 </PublicLayout>
