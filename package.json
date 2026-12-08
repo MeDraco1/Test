@@ -18,6 +18,7 @@
     "@supabase/supabase-js": "^2.119.0",
     "astro": "^7.4.4",
     "motion": "^14.11.1",
+    "three": "^0.187.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {

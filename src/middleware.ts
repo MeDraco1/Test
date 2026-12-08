@@ -4,6 +4,7 @@ import { isInvoraAdmin } from './lib/admin-auth.js';
 
 const publicPaths = new Set([
   '/',
+  '/platform',
   '/about',
   '/pricing',
   '/support',
