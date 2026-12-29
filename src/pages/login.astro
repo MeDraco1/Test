@@ -21,16 +21,21 @@ const showResend = ['confirmation', 'duplicate', 'rate-limit', 'email-service'].
 ---
 
 <PublicLayout title="Log in" description="Log in to your INVORA workspace.">
-  <section class="mx-auto grid min-h-[calc(100vh-170px)] max-w-6xl items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_.8fr]">
-    <div class="max-w-xl">
-      <p class="text-xs font-semibold uppercase tracking-[.14em] text-brand-strong">Welcome back</p>
-      <h1 class="mt-4 text-4xl font-semibold tracking-[-.05em] text-ink sm:text-5xl">Your stock picture, ready when you are.</h1>
-      <p class="mt-5 text-base leading-7 text-muted">Sign in to open your INVORA workspace and continue where your business left off.</p>
-      <a href="/pricing/" class="mt-7 inline-flex min-h-10 items-center text-sm font-semibold text-brand-strong hover:underline">See what’s included in free access →</a>
+  <section class="mx-auto grid min-h-[calc(100vh-170px)] max-w-6xl items-stretch gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[.9fr_1fr] lg:gap-16">
+    <div class="relative hidden overflow-hidden rounded-3xl lg:block">
+      <img src="/assets-gen/invora-login-panel.png" alt="" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#141420]/85 via-[#141420]/25 to-transparent"></div>
+      <div class="relative flex h-full flex-col justify-end p-10 text-white">
+        <img src="/invora-logo.svg" alt="INVORA" width="140" height="38" class="mb-auto" />
+        <h1 class="text-4xl font-semibold leading-tight tracking-[-.04em]">Inventory, Simplified.</h1>
+        <p class="mt-4 max-w-sm text-sm leading-7 text-white/75">A reliable platform to manage stock, orders and supply operations.</p>
+      </div>
     </div>
-    <div class="rounded-2xl border border-line bg-panel p-6 shadow-card sm:p-8">
-      <h2 class="text-xl font-semibold text-ink">Log in to INVORA</h2>
-      <p class="mt-1 text-sm text-muted">Use the email address linked to your account.</p>
+    <div class="flex items-center">
+    <div class="w-full max-w-md">
+      <p class="text-xs font-semibold uppercase tracking-[.14em] text-brand-strong">Welcome back</p>
+      <h1 class="mt-3 text-3xl font-semibold tracking-[-.04em] text-ink sm:text-4xl">Sign in to your INVORA account</h1>
+      <p class="mt-3 text-sm leading-6 text-muted">Use the email address linked to your account.</p>
       {sent && <p class="mt-4 rounded-lg border border-positive/40 bg-positive-soft px-3 py-2 text-sm text-ink" role="status">If signup confirmation is pending for that address, a new link has been sent.</p>}
       {message && <p class="mt-4 rounded-lg border border-danger/40 bg-danger-soft px-3 py-2 text-sm text-ink" role="alert">{message}</p>}
       {showResend && <form action="/api/auth/resend-confirmation/" method="post" class="mt-4 space-y-3 rounded-xl border border-line p-4">
@@ -54,6 +59,7 @@ const showResend = ['confirmation', 'duplicate', 'rate-limit', 'email-service'].
       </form>
       <p class="mt-4 text-right text-sm"><a class="font-semibold text-brand-strong hover:underline" href="/forgot-password/">Forgot password?</a></p>
       <p class="mt-5 text-center text-sm text-muted">New to INVORA? <a class="font-semibold text-brand-strong hover:underline" href="/signup/">Create a free account</a></p>
+    </div>
     </div>
   </section>
 </PublicLayout>
