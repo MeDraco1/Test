@@ -35,7 +35,7 @@ const isHome = Astro.url.pathname === '/';
   <body class="bg-canvas text-ink">
     <a href="#main" class="sr-only z-50 rounded-md bg-panel px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:shadow-popover">Skip to content</a>
     <div class="min-h-screen overflow-hidden bg-canvas text-ink">
-      <header data-home-header={isHome ? 'true' : undefined} class:list={['site-header public-site-header z-40 border-b transition-colors duration-300', isHome ? 'fixed inset-x-0 top-0 border-transparent bg-[#232824]/35 text-white backdrop-blur-sm' : 'sticky top-0 border-line bg-canvas/90 text-ink backdrop-blur-xl']}>
+      <header data-home-header={isHome ? 'true' : undefined} class:list={['site-header public-site-header z-40 border-b transition-colors duration-300', isHome ? 'fixed inset-x-0 top-0 border-transparent bg-[#141420]/45 text-white backdrop-blur-sm' : 'sticky top-0 border-line bg-canvas/90 text-ink backdrop-blur-xl']}>
         <nav class="public-site-nav mx-auto min-h-[72px] max-w-[1600px] px-4 sm:px-8" aria-label="Main navigation">
           <a href="/" class="public-brand rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand" aria-label="INVORA home">
             <img src="/invora-logo-dark.svg" alt="INVORA" width="150" height="40" />
@@ -68,13 +68,13 @@ const isHome = Astro.url.pathname === '/';
         </nav>
       </header>
       <main id="main" data-motion-page={Astro.url.pathname}><slot /></main>
-      <footer data-motion-reveal class="editorial-footer bg-[#232824] text-white">
+      <footer data-motion-reveal class="editorial-footer bg-[#141420] text-white">
         <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-12">
           <div>
             <a href="/" aria-label="INVORA home" class="inline-flex rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6bcff]"><img src="/invora-logo.svg" alt="INVORA" width="165" height="44" class="h-10 w-auto" /></a>
             <p class="mt-4 font-editorial text-2xl text-[#e8e4fc]">Run Your Business with Clarity.</p>
             <p class="mt-3 max-w-sm text-sm leading-6 text-[#c0c9c2]">Inventory, orders, suppliers and business insights in one connected workspace.</p>
-            <a href="/support/" class="mt-5 inline-flex min-h-10 items-center gap-2 border border-white/20 px-3 font-mono text-[10px] uppercase tracking-[.12em] text-[#e2eae2] transition-colors hover:border-[#a99afa] hover:bg-white/[.06]">Visit support centre <span aria-hidden="true">↗</span></a>
+            <a href="/support/" class="mt-5 inline-flex min-h-10 items-center gap-2 border border-white/20 px-3 font-mono text-[10px] uppercase tracking-[.12em] text-[#e2eae2] transition-colors hover:border-[#a78bfa] hover:bg-white/[.06]">Visit support centre <span aria-hidden="true">↗</span></a>
           </div>
           <nav aria-label="Product links">
             <h2 class="font-mono text-[10px] font-medium uppercase tracking-[.18em] text-[#e8e4fc]">Explore</h2>

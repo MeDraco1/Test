@@ -5,17 +5,16 @@ import Icon from '../components/Icon.astro';
 <PublicLayout title="Run Your Business with Clarity" description="INVORA brings products, inventory, stock operations, sales and purchase orders, suppliers, reports and an optional Gemini assistant into one organized platform.">
   <section class="template-hero" aria-labelledby="home-title">
     <div class="template-hero-arch" data-video-frame>
-      <video id="homeHeroVideo" class="template-hero-motion" data-ambient-video autoplay loop muted playsinline preload="metadata" poster="/invora-home-hero-poster.jpg" aria-hidden="true">
-        <source src="/invora-home-hero.mp4" type="video/mp4" />
-      </video>
-      <img class="template-hero-still" src="/invora-home-hero-poster.jpg" alt="" fetchpriority="high" />
-      <button class="ambient-video-toggle" type="button" data-video-toggle aria-label="Pause background video">Pause video</button>
+      <img class="template-hero-still" src="/assets-gen/invora-hero-cubes.png" alt="" fetchpriority="high" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;opacity:.9;" />
     </div>
     <div class="template-hero-content">
-      <p class="template-hero-kicker">A calmer way to run your business</p>
-      <h1 id="home-title" class="template-hero-title">Stock, in flow.</h1>
-      <p class="template-hero-subtitle">Inventory, orders and insights &mdash; gathered in one place.</p>
-      <a href="/signup/" class="template-hero-cta">Discover INVORA <span aria-hidden="true">&#8599;</span></a>
+      <p class="template-hero-kicker">Inventory management, reimagined</p>
+      <h1 id="home-title" class="template-hero-title">Control Your Inventory with Confidence.</h1>
+      <p class="template-hero-subtitle">A modern, reliable and powerful inventory platform for businesses of any size.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="/signup/" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-6 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-strong">Get Started <span aria-hidden="true" class="ml-2">&#8594;</span></a>
+        <a href="/#platform" class="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/25 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">See How It Works</a>
+      </div>
     </div>
     <div class="template-hero-note"><span>One considered workspace</span><span>Products &middot; Operations &middot; Reports</span></div>
   </section>
@@ -43,6 +42,32 @@ import Icon from '../components/Icon.astro';
       <figcaption><span>THE DETAILS, IN THEIR PLACE</span><span>Products, movements, orders, insight.</span></figcaption>
     </figure>  </section>
 
+  <section class="editorial-section bg-canvas px-5 py-20 sm:px-8 sm:py-28" aria-labelledby="why-invora">
+    <div class="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-20">
+      <div class="order-2 lg:order-1" data-reveal>
+        <img src="/assets-gen/invora-feature-cubes.png" alt="3D glass cubes representing inventory, analytics and logistics" loading="lazy" class="w-full max-w-xl" />
+      </div>
+      <div class="order-1 lg:order-2" data-reveal>
+        <h2 id="why-invora" class="editorial-heading">Why Businesses Choose INVORA</h2>
+        <p class="mt-5 max-w-lg text-base leading-7 text-muted">A complete inventory solution designed for control, efficiency and growth.</p>
+        <ul class="mt-10 space-y-8">
+          <li class="flex gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="box" size={20} /></span>
+            <div><h3 class="text-base font-semibold text-ink">Real-time Inventory</h3><p class="mt-1 text-sm leading-6 text-muted">Always know what's in stock, everywhere.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="move" size={20} /></span>
+            <div><h3 class="text-base font-semibold text-ink">Smarter Operations</h3><p class="mt-1 text-sm leading-6 text-muted">From orders to suppliers, all in one place.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name="chart" size={20} /></span>
+            <div><h3 class="text-base font-semibold text-ink">Actionable Insights</h3><p class="mt-1 text-sm leading-6 text-muted">Turn inventory data into business growth.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="editorial-section border-y border-line bg-panel px-5 py-20 sm:px-8 sm:py-28">
     <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-20">
       <div data-reveal>
@@ -67,7 +92,7 @@ import Icon from '../components/Icon.astro';
     </div>
   </section>
 
-  <section class="editorial-section bg-[#232824] px-5 py-20 text-white sm:px-8 sm:py-28">
+  <section class="editorial-section bg-[#141420] px-5 py-20 text-white sm:px-8 sm:py-28">
     <div class="mx-auto max-w-7xl">
       <div class="grid gap-8 md:grid-cols-[.7fr_1.3fr] md:items-end">
         <div data-reveal><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#c6bcff]">03 <span class="px-1">/</span> BUSINESS WORKFLOWS</p><h2 class="mt-5 font-editorial text-5xl leading-none tracking-[-.03em] sm:text-6xl">From order to overview.</h2></div>
@@ -141,14 +166,14 @@ import Icon from '../components/Icon.astro';
     </div>
   </section>
 
-  <section class="editorial-section bg-[#efedfb] px-5 py-20 text-[#232824] sm:px-8 sm:py-28">
+  <section class="editorial-section bg-[#f3eefe] px-5 py-20 text-[#141420] sm:px-8 sm:py-28">
     <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
-      <div data-reveal><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#4932bd]">07 <span class="px-1">/</span> WHY INVORA</p><h2 class="mt-6 font-editorial text-5xl leading-[.98] tracking-[-.035em] sm:text-6xl">Clarity comes from the details.</h2></div>
+      <div data-reveal><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#6d28d9]">07 <span class="px-1">/</span> WHY INVORA</p><h2 class="mt-6 font-editorial text-5xl leading-[.98] tracking-[-.035em] sm:text-6xl">Clarity comes from the details.</h2></div>
       <div class="grid divide-y divide-[#dfe4df] border-y border-[#dfe4df] sm:grid-cols-2 sm:divide-x sm:divide-y-0" data-reveal>
-        <div class="py-6 sm:pr-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#5b43d6]">01 / RELATED RECORDS</p><p class="mt-4 font-editorial text-2xl">Keep the context close.</p><p class="mt-2 text-sm leading-6 text-[#536057]">Products, suppliers, orders and stock activity connect in one workspace.</p></div>
-        <div class="py-6 sm:pl-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#5b43d6]">02 / PRACTICAL CONTROL</p><p class="mt-4 font-editorial text-2xl">Work at your pace.</p><p class="mt-2 text-sm leading-6 text-[#536057]">Set reorder levels, choose preferences and export inventory records.</p></div>
-        <div class="py-6 sm:pr-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#5b43d6]">03 / USEFUL OVERVIEWS</p><p class="mt-4 font-editorial text-2xl">See beyond a single list.</p><p class="mt-2 text-sm leading-6 text-[#536057]">Review movement, inventory value, orders and supplier summaries.</p></div>
-        <div class="py-6 sm:pl-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#5b43d6]">04 / OPTIONAL AI</p><p class="mt-4 font-editorial text-2xl">Choose when to connect.</p><p class="mt-2 text-sm leading-6 text-[#536057]">The Gemini assistant uses a key you provide and manage yourself.</p></div>
+        <div class="py-6 sm:pr-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#7c3aed]">01 / RELATED RECORDS</p><p class="mt-4 font-editorial text-2xl">Keep the context close.</p><p class="mt-2 text-sm leading-6 text-[#536057]">Products, suppliers, orders and stock activity connect in one workspace.</p></div>
+        <div class="py-6 sm:pl-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#7c3aed]">02 / PRACTICAL CONTROL</p><p class="mt-4 font-editorial text-2xl">Work at your pace.</p><p class="mt-2 text-sm leading-6 text-[#536057]">Set reorder levels, choose preferences and export inventory records.</p></div>
+        <div class="py-6 sm:pr-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#7c3aed]">03 / USEFUL OVERVIEWS</p><p class="mt-4 font-editorial text-2xl">See beyond a single list.</p><p class="mt-2 text-sm leading-6 text-[#536057]">Review movement, inventory value, orders and supplier summaries.</p></div>
+        <div class="py-6 sm:pl-7"><p class="font-mono text-[9px] uppercase tracking-[.14em] text-[#7c3aed]">04 / OPTIONAL AI</p><p class="mt-4 font-editorial text-2xl">Choose when to connect.</p><p class="mt-2 text-sm leading-6 text-[#536057]">The Gemini assistant uses a key you provide and manage yourself.</p></div>
       </div>
     </div>
   </section>
@@ -167,11 +192,11 @@ import Icon from '../components/Icon.astro';
     </div>
   </section>
 
-  <section class="editorial-section relative isolate overflow-hidden bg-[#232824] px-5 py-24 text-white sm:px-8 sm:py-32">
-    <div aria-hidden="true" class="pointer-events-none absolute -right-40 top-[-16rem] -z-10 size-[42rem] rounded-full bg-[#5b43d6]/20 blur-[100px]"></div>
+  <section class="editorial-section relative isolate overflow-hidden bg-[#141420] px-5 py-24 text-white sm:px-8 sm:py-32">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-40 top-[-16rem] -z-10 size-[42rem] rounded-full bg-[#7c3aed]/20 blur-[100px]"></div>
     <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_auto] md:items-end" data-reveal>
       <div><p class="font-mono text-[10px] uppercase tracking-[.16em] text-[#c6bcff]">INVORA / START WITH CLARITY</p><h2 class="mt-6 max-w-3xl font-editorial text-5xl leading-[.96] tracking-[-.035em] sm:text-7xl">Bring your business into focus.</h2><p class="mt-5 max-w-2xl text-base leading-7 text-white/70">Create a free workspace and see your products, stock changes, and orders in one place.</p></div>
-      <a href="/signup/" class="inline-flex min-h-12 items-center justify-center gap-3 border border-[#a99afa] bg-[#5b43d6] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#4932bd]">Get Started <Icon name="arrow" size={16} /></a>
+      <a href="/signup/" class="inline-flex min-h-12 items-center justify-center gap-3 border border-[#a78bfa] bg-[#7c3aed] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#6d28d9]">Get Started <Icon name="arrow" size={16} /></a>
     </div>
   </section>
 </PublicLayout>
